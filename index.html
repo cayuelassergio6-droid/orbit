@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- PERSONALIZA: título y descripción para buscadores y redes -->
+  <title>ORBIT — The suitcase that follows you</title>
+  <meta name="description" content="ORBIT is the brushed-aluminium smart suitcase that follows you hands-free, tracks itself, weighs itself and runs on a removable battery. Explore it in 3D. Free EU shipping, 100-day trial. From €499.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ORBIT — The suitcase that follows you">
+  <meta property="og:description" content="Brushed aluminium, follow-me mode, live GPS, a built-in scale and a removable 37 Wh battery. All in one app.">
+  <meta property="og:image" content="assets/models/poster-cabina.webp">
+  <!-- PERSONALIZA: imagen para redes (1200×630, JPG/PNG) cuando la tengas -->
+  <!-- <meta property="og:image" content="assets/og-cover.jpg"> -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Inter Tight (todo el texto) + Instrument Serif (acentos en cursiva) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+
+  <link rel="stylesheet" href="styles.css?v=20261127">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js?v=20261127" defer></script>
+  <!-- Visor 3D (Google model-viewer). Si no carga, se ve la imagen fija del producto -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <!-- Iconos SVG (trazo fino, dibujados a mano) -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.1 11.6a1.6 1.6 0 0 1-1.6 1.4H7.7a1.6 1.6 0 0 1-1.6-1.4L5 8Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3.5 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="m8 5-4 4 4 4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6.5l-1 8 8.5-11h-6.5l.5-8Z"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3 3.5 10.2l7 2.8 2.8 7L21 3Z"/><path d="m10.5 13 4-4"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".5"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5a5 5 0 0 0 5 5"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.01M11.8 16.5v-6M11.8 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></symbol>
+    <symbol id="i-xsocial" viewBox="0 0 24 24"><path d="M4.5 4h4.2L19.5 20h-4.2L4.5 4Z"/><path d="m19.5 4-6.4 7M10.9 13l-6.4 7"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =====================================================
+       BARRA DE AVISOS
+       ===================================================== -->
+  <p class="announce">Free EU shipping <span aria-hidden="true">·</span> 100-day trial<b class="announce-extra"> <span aria-hidden="true">·</span> Two-year warranty</b></p>
+
+  <!-- =====================================================
+       1. HEADER
+       ===================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-lines" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="#explore">Explore</a></li>
+          <li><a href="#follow">Follow-me</a></li>
+          <li><a href="#app">The app</a></li>
+          <li><a href="#sizes">Sizes</a></li>
+          <li><a href="#shop">Shop</a></li>
+        </ul>
+      </nav>
+
+      <a class="wordmark" href="#top" aria-label="ORBIT, back to top">ORBIT</a>
+
+      <div class="header-actions">
+        <a class="header-link" href="#shop">Shop now</a>
+        <button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart" aria-label="Open bag, 0 items">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-count" data-cart-count aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- =====================================================
+         2. HERO — la maleta sigue al cursor
+         ===================================================== -->
+    <section class="hero t-porcelain" id="top" aria-labelledby="hero-title">
+      <div class="container hero-copy">
+        <p class="eyebrow reveal">ORBIT · Smart luggage</p>
+        <!-- PERSONALIZA: titular -->
+        <h1 class="hero-title reveal" id="hero-title" style="--d:.08s">The suitcase that <em>follows</em>&nbsp;you.</h1>
+        <p class="hero-sub reveal" style="--d:.16s">Brushed aluminium, hands-free follow-me mode, live location and a built-in scale, with a battery that never leaves you stranded. All in one app.</p>
+        <div class="hero-actions reveal" style="--d:.24s">
+          <a class="btn btn-primary" href="#shop">Shop ORBIT</a>
+          <a class="link-arrow" href="#follow">See it follow <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hero-stage reveal" style="--d:.2s" data-hero-follow>
+        <p class="hero-chip" aria-hidden="true"><span class="live-dot"></span>Locked on · following you</p>
+        <!-- Modelo 3D: se gira hacia el cursor y se puede arrastrar -->
+        <model-viewer class="mv mv--hero" data-model="cabina" data-hero-mv
+          style="--poster: url('assets/models/poster-cabina.webp')" poster="assets/models/poster-cabina.webp"
+          alt="ORBIT Cabin in brushed aluminium, shown in 3D. Drag to rotate it."
+          camera-orbit="30deg 80deg auto" min-camera-orbit="auto 62deg auto" max-camera-orbit="auto 96deg auto"
+          field-of-view="24deg" camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="120" loading="eager">
+          <div class="mv-progress" slot="progress-bar"><span></span></div>
+        </model-viewer>
+        <p class="hero-hint" aria-hidden="true"><span class="hint-fine">Move your cursor: ORBIT turns to you. Drag to spin it.</span><span class="hint-touch">Drag to spin it</span></p>
+      </div>
+
+      <ul class="hero-meta container" role="list">
+        <li><span>From</span> €499</li>
+        <li><span>Shipping</span> Free in the EU</li>
+        <li><span>Trial</span> 100 days</li>
+      </ul>
+    </section>
+
+    <!-- =====================================================
+         3. INVESTIGACIÓN — las 3 prioridades de la fase Immersion
+         ===================================================== -->
+    <section class="section t-white" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Designed from traveller research</p>
+          <h2 id="research-title" class="reveal" style="--d:.06s">Three problems. <em>Solved properly.</em></h2>
+          <p class="lead reveal" style="--d:.12s">In our interviews, travellers kept coming back to the same three frustrations with smart luggage: batteries that die, parts that break and bags that weigh too much. ORBIT was designed around them.</p>
+        </header>
+
+        <!-- PERSONALIZA: textos sacados de tus diapositivas de Immersion / Imagination -->
+        <div class="pillars">
+          <article class="pillar reveal">
+            <p class="pillar-num">01</p>
+            <h3>A battery you can trust</h3>
+            <p class="pillar-label">The problem</p>
+            <p class="pillar-problem">Limited capacity, fragile electronics and airline rules on lithium batteries.</p>
+            <p class="pillar-label">Our answer</p>
+            <ul class="pillar-list" role="list">
+              <li>Swappable 37 Wh battery, well under the 100 Wh airline limit</li>
+              <li>Low-power mode and battery alerts in the app</li>
+              <li>Self-diagnosis that warns you before something fails</li>
+              <li>Still a perfectly good suitcase if the tech is off</li>
+            </ul>
+          </article>
+          <article class="pillar reveal" style="--d:.1s">
+            <p class="pillar-num">02</p>
+            <h3>Built to last, easy to repair</h3>
+            <p class="pillar-label">The problem</p>
+            <p class="pillar-problem">Premium prices, costly repairs, and motors and sensors exposed to knocks and rain.</p>
+            <p class="pillar-label">Our answer</p>
+            <ul class="pillar-list" role="list">
+              <li>Modular wheels, handle and battery you can replace at home</li>
+              <li>Sealed, water-resistant electronics</li>
+              <li>Impact-resistant shell and wheels</li>
+              <li>Two-year warranty and repair service</li>
+            </ul>
+          </article>
+          <article class="pillar reveal" style="--d:.2s">
+            <p class="pillar-num">03</p>
+            <h3>Light, and made to fit</h3>
+            <p class="pillar-label">The problem</p>
+            <p class="pillar-problem">Motors and batteries add weight, and cabins have fixed sizes and limits.</p>
+            <p class="pillar-label">Our answer</p>
+            <ul class="pillar-list" role="list">
+              <li>4.4 kg brushed aluminium shell, motors included</li>
+              <li>Standard cabin size: 55 × 40 × 20 cm</li>
+              <li>Adjustable dividers that save space</li>
+              <li>Live weight alerts before you leave home</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. EXPLORA EN 3D — puntos interactivos sobre el modelo real
+         ===================================================== -->
+    <section class="section t-porcelain explore" id="explore" aria-labelledby="explore-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Explore in 3D</p>
+          <h2 id="explore-title" class="reveal" style="--d:.06s">Every detail <em>has a job</em>.</h2>
+          <p class="lead reveal" style="--d:.12s">Drag to turn it and tap a point to look closer. This is the ORBIT Cabin, straight from our 3D model.</p>
+        </header>
+
+        <div class="explore-layout" data-explore>
+          <div class="explore-stage reveal">
+            <!-- PERSONALIZA: posición de cada punto (data-position) y encuadre de cámara (data-orbit / data-target) -->
+            <model-viewer class="mv mv--explore" data-model="cabina" data-lazy
+              style="--poster: url('assets/models/poster-cabina.webp')" poster="assets/models/poster-cabina.webp"
+              alt="Interactive 3D model of the ORBIT Cabin with eight highlighted features"
+              camera-orbit="32deg 78deg 2.1m" camera-target="0m 0.37m 0m" field-of-view="24deg"
+              min-camera-orbit="auto 30deg 0.5m" max-camera-orbit="auto 105deg 2.4m"
+              camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="90"
+              auto-rotate rotation-per-second="8deg" auto-rotate-delay="2500" loading="lazy">
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-eink" data-feature="eink" data-position="0.098m 0.445m 0.104m" data-normal="0m 0m 1m" data-orbit="14deg 84deg 1m" data-target="0.098m 0.44m 0.1m" aria-label="E-ink luggage tag"><span>1</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-scale" data-feature="scale" data-position="-0.088m 0.556m 0.07m" data-normal="0m 1m 0m" data-orbit="-18deg 42deg 1m" data-target="-0.088m 0.55m 0.06m" aria-label="Built-in scale"><span>2</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-finger" data-feature="finger" data-position="0.212m 0.166m 0.013m" data-normal="1m 0m 0m" data-orbit="84deg 84deg 0.85m" data-target="0.21m 0.165m 0.035m" aria-label="Fingerprint lock"><span>3</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-battery" data-feature="battery" data-position="0.208m 0.125m 0.062m" data-normal="1m 0m 0m" data-orbit="84deg 84deg 0.85m" data-target="0.21m 0.165m 0.035m" aria-label="Removable battery and USB-C"><span>4</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-led" data-feature="led" data-position="0m 0.136m 0.104m" data-normal="0m 0m 1m" data-orbit="6deg 88deg 1.05m" data-target="0m 0.17m 0.1m" aria-label="Light bar"><span>5</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-wheels" data-feature="wheels" data-position="0.15m 0.03m 0.078m" data-normal="0m 0m 1m" data-orbit="36deg 98deg 0.95m" data-target="0.12m 0.06m 0.05m" aria-label="Silent double wheels"><span>6</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-handle" data-feature="handle" data-position="0m 0.752m -0.045m" data-normal="0m 1m 0m" data-orbit="25deg 62deg 1.15m" data-target="0m 0.68m -0.02m" aria-label="Telescopic handle"><span>7</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-shell" data-feature="shell" data-position="-0.12m 0.33m 0.106m" data-normal="0m 0m 1m" data-orbit="-32deg 80deg 1.5m" data-target="0m 0.32m 0m" aria-label="Aluminium shell"><span>8</span></button>
+              <div class="mv-progress" slot="progress-bar"><span></span></div>
+            </model-viewer>
+            <button class="explore-reset" type="button" data-explore-reset>Full view</button>
+            <p class="explore-caption" data-explore-caption aria-live="polite"></p>
+          </div>
+
+          <ol class="explore-list reveal" style="--d:.1s" role="list">
+            <li><button class="explore-item" type="button" data-feature="eink" aria-pressed="false"><span class="explore-num">01</span><span class="explore-text"><strong>E-ink luggage tag</strong><span>Your name, flight and a QR code on the front, updated from the app. No paper tags, ever.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="scale" aria-pressed="false"><span class="explore-num">02</span><span class="explore-text"><strong>Built-in scale</strong><span>Lift it by the handle and the weight appears on the top display, and in the app.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="finger" aria-pressed="false"><span class="explore-num">03</span><span class="explore-text"><strong>Fingerprint lock</strong><span>Opens with your thumb, with up to ten fingerprints. TSA-approved, with a backup key.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="battery" aria-pressed="false"><span class="explore-num">04</span><span class="explore-text"><strong>Removable battery and USB-C</strong><span>The 37 Wh battery slides out from the side for security checks. USB-C charges it, and your phone.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="led" aria-pressed="false"><span class="explore-num">05</span><span class="explore-text"><strong>Light bar</strong><span>Glows softly while ORBIT follows you, so the people around you know it is moving.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="wheels" aria-pressed="false"><span class="explore-num">06</span><span class="explore-text"><strong>Silent double wheels</strong><span>360° double spinners on sealed bearings. Replace a wheel at home in two minutes.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="handle" aria-pressed="false"><span class="explore-num">07</span><span class="explore-text"><strong>Telescopic handle</strong><span>Brushed aluminium, four heights, with the scale sensor built into the grip.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="shell" aria-pressed="false"><span class="explore-num">08</span><span class="explore-text"><strong>Aluminium shell</strong><span>Brushed aluminium with reinforced corners, steel screws and our signature rose seam.</span></span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. MODO SÍGUEME — escena guiada por el scroll
+         ===================================================== -->
+    <section class="follow t-night" id="follow" aria-labelledby="follow-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span>Follow-me mode</p>
+          <h2 id="follow-title" class="follow-title reveal" style="--d:.06s">It follows <em>you</em>.</h2>
+          <p class="lead reveal" style="--d:.12s">Ultra-wideband sensors lock onto your phone. ORBIT rolls beside you at walking pace, keeps its distance, steers around people and stops before stairs. Scroll to walk through the terminal.</p>
+        </header>
+      </div>
+
+      <div class="follow-track" data-follow>
+        <div class="follow-sticky">
+          <div class="container follow-grid">
+            <ol class="follow-steps" role="list">
+              <li class="follow-step is-active" data-step>
+                <span class="follow-step-num">01</span>
+                <div><strong>Pair</strong><span>Tap Follow in the app. ORBIT locks onto your phone in under a second.</span></div>
+              </li>
+              <li class="follow-step" data-step>
+                <span class="follow-step-num">02</span>
+                <div><strong>Follow</strong><span>It keeps 1.5 m behind you at up to 6 km/h, on any flat floor.</span></div>
+              </li>
+              <li class="follow-step" data-step>
+                <span class="follow-step-num">03</span>
+                <div><strong>Avoid</strong><span>Six sensors steer it around people, bags and café tables.</span></div>
+              </li>
+              <li class="follow-step" data-step>
+                <span class="follow-step-num">04</span>
+                <div><strong>Stop</strong><span>It stops before stairs and escalators, locks itself and pings your phone.</span></div>
+              </li>
+            </ol>
+
+            <div class="follow-stage">
+              <svg class="follow-map" viewBox="0 0 640 520" aria-hidden="true" focusable="false">
+                <defs>
+                  <pattern id="f-tiles" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+                  <pattern id="f-stairs" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6h12" stroke="#fff" stroke-opacity=".22" stroke-width="2"/></pattern>
+                </defs>
+                <rect width="640" height="520" fill="url(#f-tiles)"/>
+                <g class="f-zone">
+                  <rect x="30" y="40" width="170" height="96" rx="10"/>
+                  <rect x="250" y="190" width="140" height="92" rx="10"/>
+                  <rect x="440" y="50" width="170" height="120" rx="10"/>
+                </g>
+                <g class="f-zone-label">
+                  <text x="48" y="66">CHECK-IN</text>
+                  <text x="268" y="216">CAFÉ</text>
+                  <text x="458" y="76">DUTY FREE</text>
+                </g>
+                <rect x="520" y="392" width="90" height="100" rx="8" fill="url(#f-stairs)" stroke="#fff" stroke-opacity=".2"/>
+                <text class="f-zone-label-t" x="530" y="512">ESCALATOR</text>
+                <g class="f-people">
+                  <circle cx="300" cy="392" r="7"/><circle cx="322" cy="404" r="7"/><circle cx="346" cy="388" r="7"/><circle cx="368" cy="410" r="7"/><circle cx="214" cy="232" r="7"/>
+                </g>
+                <path class="f-path" id="fp" d="M60 440C140 440 180 330 250 328C320 326 360 332 420 318C490 302 560 300 565 360L565 490"/>
+                <line class="f-tether" id="fl" x1="118" y1="436" x2="170" y2="400"/>
+                <text class="f-dist" id="fd" x="150" y="400">1.5 m</text>
+                <g class="f-suitcase" id="fs" transform="translate(118 436)">
+                  <circle class="f-uwb" r="26"/>
+                  <rect x="-17" y="-12" width="34" height="24" rx="6"/>
+                  <rect class="f-handle" x="11" y="-6" width="3" height="12" rx="1.5"/>
+                </g>
+                <text class="f-label" id="fs-label" x="118" y="474" text-anchor="middle">ORBIT</text>
+                <g class="f-traveller" id="ft" transform="translate(170 400)">
+                  <circle class="f-ring" r="20"/>
+                  <circle r="9"/>
+                  <text class="f-label f-label--you" y="-28" text-anchor="middle">YOU</text>
+                </g>
+                <g class="f-alert" id="fa">
+                  <rect x="326" y="330" width="138" height="44" rx="10"/>
+                  <text x="342" y="349">Escalator ahead</text>
+                  <text class="f-alert-sub" x="342" y="364">ORBIT stopped · locked</text>
+                </g>
+              </svg>
+              <dl class="follow-hud">
+                <div><dt>Mode</dt><dd data-hud="mode">Following</dd></div>
+                <div><dt>Distance</dt><dd data-hud="dist">1.5 m</dd></div>
+                <div><dt>Speed</dt><dd data-hud="speed">4.8 km/h</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="stats stats--night">
+          <div class="reveal"><dt>±10 cm</dt><dd>Ultra-wideband tracking precision</dd></div>
+          <div class="reveal" style="--d:.08s"><dt>6 km/h</dt><dd>Top speed, a brisk walk</dd></div>
+          <div class="reveal" style="--d:.16s"><dt>6</dt><dd>Obstacle sensors around the shell</dd></div>
+          <div class="reveal" style="--d:.24s"><dt>2 m</dt><dd>It stops and alerts you if you get further away</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. LA APP — pestañas interactivas con un móvil
+         ===================================================== -->
+    <section class="section t-porcelain" id="app" aria-labelledby="app-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">The ORBIT app</p>
+          <h2 id="app-title" class="reveal" style="--d:.06s">Everything about your suitcase. <em>In your pocket.</em></h2>
+          <p class="lead reveal" style="--d:.12s">See where it is, how much it weighs and how much battery is left, before you even reach the airport.</p>
+        </header>
+
+        <div class="app-layout" data-app>
+          <div class="app-tabs reveal" role="tablist" aria-label="App features" aria-orientation="vertical">
+            <button class="app-tab" type="button" role="tab" id="tab-locate" aria-controls="panel-locate" aria-selected="true">
+              <span class="app-tab-num">01</span>
+              <span class="app-tab-text"><strong>Live location</strong><span>GPS, LTE-M and Bluetooth. Follow it on the map from check-in to the baggage belt.</span></span>
+              <span class="app-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-weight" aria-controls="panel-weight" aria-selected="false" tabindex="-1">
+              <span class="app-tab-num">02</span>
+              <span class="app-tab-text"><strong>Live weight</strong><span>Lift the handle to weigh it. The app warns you before you go over your airline's limit.</span></span>
+              <span class="app-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-battery" aria-controls="panel-battery" aria-selected="false" tabindex="-1">
+              <span class="app-tab-num">03</span>
+              <span class="app-tab-text"><strong>Battery status</strong><span>Charge level, low-power mode and alerts at 20% and 10%. Removable, 37 Wh.</span></span>
+              <span class="app-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-follow" aria-controls="panel-follow" aria-selected="false" tabindex="-1">
+              <span class="app-tab-num">04</span>
+              <span class="app-tab-text"><strong>Follow-me control</strong><span>Switch it on, choose the distance and start walking.</span></span>
+              <span class="app-tab-progress" aria-hidden="true"></span>
+            </button>
+            <button class="app-tab" type="button" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false" tabindex="-1">
+              <span class="app-tab-num">05</span>
+              <span class="app-tab-text"><strong>Self-diagnosis</strong><span>Wheels, motors and sensors are checked before every trip. You'll know if something needs attention.</span></span>
+              <span class="app-tab-progress" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Móvil con la app (pantallas de ejemplo) -->
+          <div class="phone reveal" style="--d:.1s">
+            <div class="phone-screen">
+              <div class="phone-status" aria-hidden="true"><span>9:41</span><span class="phone-island"></span><span>87%</span></div>
+
+              <!-- Pantalla 1: localización -->
+              <div class="app-panel" role="tabpanel" id="panel-locate" aria-labelledby="tab-locate">
+                <p class="ap-kicker">ORBIT Cabin · Silver</p>
+                <p class="ap-title">Located</p>
+                <svg class="ap-map" viewBox="0 0 260 210" aria-hidden="true" focusable="false">
+                  <rect width="260" height="210" rx="18" fill="#17181B"/>
+                  <g stroke="#fff" stroke-opacity=".07" stroke-width="10" fill="none" stroke-linecap="round">
+                    <path d="M-10 60H270M-10 150H270M70 -10V220M190 -10V220"/>
+                  </g>
+                  <g stroke="#fff" stroke-opacity=".05" stroke-width="4" fill="none"><path d="M-10 105H270M130 -10V220"/></g>
+                  <path d="M30 180C60 150 70 110 110 100S170 70 196 52" fill="none" stroke="#E8A2AA" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+                  <circle cx="30" cy="180" r="5" fill="#F4F3F0"/>
+                  <circle class="ap-ping" cx="196" cy="52" r="10"/>
+                  <circle cx="196" cy="52" r="6" fill="#E8A2AA" stroke="#0C0C0D" stroke-width="2"/>
+                </svg>
+                <div class="ap-card">
+                  <p><strong>Amsterdam Schiphol</strong></p>
+                  <p class="ap-muted">Baggage belt 7 · updated 2 s ago</p>
+                </div>
+                <div class="ap-row-btns" aria-hidden="true"><span>Ring</span><span>Share with airline</span></div>
+              </div>
+
+              <!-- Pantalla 2: peso -->
+              <div class="app-panel" role="tabpanel" id="panel-weight" aria-labelledby="tab-weight" hidden>
+                <p class="ap-kicker">Built-in scale</p>
+                <p class="ap-title">Live weight</p>
+                <div class="ap-gauge">
+                  <svg viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+                    <circle cx="90" cy="90" r="74" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="10"/>
+                    <circle cx="90" cy="90" r="74" fill="none" stroke="#E8A2AA" stroke-width="10" stroke-linecap="round" stroke-dasharray="377 465" transform="rotate(-90 90 90)"/>
+                  </svg>
+                  <p><strong>18.6</strong><span>kg of 23 kg</span></p>
+                </div>
+                <div class="ap-card ap-card--alert">
+                  <p><strong>4.4 kg left</strong></p>
+                  <p class="ap-muted">We'll warn you before you reach your airline's limit.</p>
+                </div>
+              </div>
+
+              <!-- Pantalla 3: batería -->
+              <div class="app-panel" role="tabpanel" id="panel-battery" aria-labelledby="tab-battery" hidden>
+                <p class="ap-kicker">Removable battery · 37 Wh</p>
+                <p class="ap-title">87<span>%</span></p>
+                <div class="ap-bar"><i style="--v:.87"></i></div>
+                <ul class="ap-list" role="list">
+                  <li><span>Low-power mode</span><span class="ap-toggle is-on" aria-hidden="true"></span></li>
+                  <li><span>Standby left</span><span>21 days</span></li>
+                  <li><span>Alerts</span><span>20% · 10%</span></li>
+                  <li><span>Airline limit</span><span>Under 100 Wh ✓</span></li>
+                </ul>
+              </div>
+
+              <!-- Pantalla 4: sígueme -->
+              <div class="app-panel" role="tabpanel" id="panel-follow" aria-labelledby="tab-follow" hidden>
+                <p class="ap-kicker">Follow-me</p>
+                <div class="ap-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+                <p class="ap-title ap-title--center">Following you</p>
+                <div class="ap-segment" aria-hidden="true"><span>1 m</span><span class="is-on">1.5 m</span><span>2 m</span></div>
+                <ul class="ap-list" role="list">
+                  <li><span>Speed</span><span>4.8 km/h</span></li>
+                  <li><span>Obstacle sensors</span><span>6 / 6</span></li>
+                </ul>
+              </div>
+
+              <!-- Pantalla 5: autodiagnóstico -->
+              <div class="app-panel" role="tabpanel" id="panel-health" aria-labelledby="tab-health" hidden>
+                <p class="ap-kicker">Self-diagnosis · today 08:12</p>
+                <p class="ap-title">All systems OK</p>
+                <ul class="ap-list ap-list--checks" role="list">
+                  <li><span>Battery health</span><span>98% ✓</span></li>
+                  <li><span>Wheels</span><span>OK ✓</span></li>
+                  <li><span>Motors</span><span>OK ✓</span></li>
+                  <li><span>Sensors</span><span>6 / 6 ✓</span></li>
+                  <li><span>Seals</span><span>Water-resistant ✓</span></li>
+                </ul>
+                <div class="ap-row-btns" aria-hidden="true"><span>Run check again</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6b. DOS TAMAÑOS — los dos modelos 3D a escala real
+         ===================================================== -->
+    <section class="section t-white" id="sizes" aria-labelledby="sizes-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Two sizes</p>
+          <h2 id="sizes-title" class="reveal" style="--d:.06s">Same intelligence. <em>Two journeys.</em></h2>
+          <p class="lead reveal" style="--d:.12s">Both shown at real scale. Turn one and the other turns with it.</p>
+        </header>
+        <!-- PERSONALIZA: medidas, capacidad, peso y precios -->
+        <div class="sizes" data-sizes>
+          <figure class="size reveal">
+            <div class="size-stage">
+              <model-viewer class="mv mv--size" data-model="cabina" data-lazy data-sync
+                style="--poster: url('assets/models/poster-cabina.webp')"
+                alt="ORBIT Cabin at real scale, 3D view"
+                camera-orbit="32deg 80deg 2.8m" camera-target="0m 0.5m 0m" field-of-view="28deg"
+                min-camera-orbit="auto 80deg 2.8m" max-camera-orbit="auto 80deg 2.8m"
+                camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="60" loading="lazy">
+                <div class="mv-progress" slot="progress-bar"><span></span></div>
+              </model-viewer>
+            </div>
+            <figcaption>
+              <p class="size-name">Cabin</p>
+              <p class="size-dims">55 × 40 × 20 cm · 36 L · 4.4 kg</p>
+              <p class="size-use">Fits the overhead bins of most airlines.</p>
+              <p class="size-price">€499</p>
+              <a class="link-arrow" href="#shop" data-pick-size="cabin">Choose Cabin <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+          <figure class="size reveal" style="--d:.1s">
+            <div class="size-stage">
+              <model-viewer class="mv mv--size" data-model="facturar" data-lazy data-sync
+                style="--poster: url('assets/models/poster-facturar.webp')"
+                alt="ORBIT Check-In at real scale, 3D view"
+                camera-orbit="32deg 80deg 2.8m" camera-target="0m 0.5m 0m" field-of-view="28deg"
+                min-camera-orbit="auto 80deg 2.8m" max-camera-orbit="auto 80deg 2.8m"
+                camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="60" loading="lazy">
+                <div class="mv-progress" slot="progress-bar"><span></span></div>
+              </model-viewer>
+            </div>
+            <figcaption>
+              <p class="size-name">Check-In</p>
+              <p class="size-dims">75 × 52 × 30 cm · 95 L · 5.9 kg</p>
+              <p class="size-use">For longer trips. Goes in the hold, battery in your pocket.</p>
+              <p class="size-price">€599</p>
+              <a class="link-arrow" href="#shop" data-pick-size="checkin">Choose Check-In <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. DISEÑO — piezas reemplazables y durabilidad
+         ===================================================== -->
+    <section class="section t-white" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Built to last</p>
+          <h2 id="design-title" class="reveal" style="--d:.06s">Every part <em>replaceable</em>.</h2>
+          <p class="lead reveal" style="--d:.12s">A suitcase should outlive its trips. Wheels, handle and battery click out and back in, so a repair takes minutes instead of weeks.</p>
+        </header>
+
+        <!-- PERSONALIZA: piezas de recambio y precios -->
+        <div class="parts">
+          <article class="part reveal">
+            <div class="part-media">
+              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+                <rect x="58" y="34" width="84" height="30" rx="8" fill="#1A1B1E"/>
+                <rect x="94" y="22" width="12" height="14" rx="3" fill="#3A3B3F"/>
+                <rect x="62" y="60" width="34" height="62" rx="17" fill="#26272B"/><rect x="104" y="60" width="34" height="62" rx="17" fill="#26272B"/>
+                <rect x="72" y="60" width="14" height="62" rx="7" fill="#34363B"/><rect x="114" y="60" width="14" height="62" rx="7" fill="#34363B"/>
+                <circle cx="79" cy="91" r="4" fill="#9A9DA4"/><circle cx="121" cy="91" r="4" fill="#9A9DA4"/>
+                <circle cx="100" cy="46" r="3" fill="#E8A2AA"/>
+              </svg>
+            </div>
+            <h3>Wheel module</h3>
+            <p>Silent double spinners on sealed bearings. One screw, two minutes.</p>
+            <p class="part-meta">Spare part · €19</p>
+          </article>
+          <article class="part reveal" style="--d:.08s">
+            <div class="part-media">
+              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+                <rect x="40" y="48" width="120" height="56" rx="10" fill="#1A1B1E"/>
+                <rect x="160" y="64" width="8" height="24" rx="3" fill="#3A3B3F"/>
+                <rect x="52" y="60" width="62" height="32" rx="5" fill="#26272B"/>
+                <rect x="56" y="64" width="46" height="24" rx="3" fill="#E8A2AA" opacity=".9"/>
+                <text x="128" y="81" fill="#F4F3F0" font-family="Inter Tight, sans-serif" font-size="11" font-weight="500" letter-spacing="1">37 Wh</text>
+              </svg>
+            </div>
+            <h3>Battery module</h3>
+            <p>37 Wh, under the 100 Wh airline limit. Slides out in one click for security checks.</p>
+            <p class="part-meta">Spare part · €59</p>
+          </article>
+          <article class="part reveal" style="--d:.16s">
+            <div class="part-media">
+              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+                <rect x="56" y="22" width="88" height="22" rx="11" fill="#1A1B1E"/>
+                <circle cx="100" cy="33" r="3" fill="#E8A2AA"/>
+                <rect x="68" y="44" width="7" height="90" fill="#9A9DA4"/><rect x="125" y="44" width="7" height="90" fill="#9A9DA4"/>
+                <rect x="66" y="90" width="11" height="4" fill="#5A5C61"/><rect x="123" y="90" width="11" height="4" fill="#5A5C61"/>
+              </svg>
+            </div>
+            <h3>Telescopic handle</h3>
+            <p>Aluminium, four heights, with the built-in scale sensor in the grip.</p>
+            <p class="part-meta">Spare part · €29</p>
+          </article>
+          <article class="part reveal" style="--d:.24s">
+            <div class="part-media">
+              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
+                <rect x="40" y="26" width="120" height="100" rx="14" fill="none" stroke="#1A1B1E" stroke-width="3"/>
+                <rect x="48" y="34" width="104" height="84" rx="8" fill="#E6E4DF"/>
+                <rect x="98" y="34" width="4" height="84" fill="#1A1B1E"/>
+                <rect x="48" y="74" width="50" height="4" fill="#1A1B1E"/>
+                <rect x="58" y="44" width="30" height="22" rx="4" fill="#fff"/><rect x="110" y="44" width="34" height="64" rx="4" fill="#fff"/>
+                <rect x="58" y="86" width="30" height="24" rx="4" fill="#fff"/>
+              </svg>
+            </div>
+            <h3>Flex dividers</h3>
+            <p>Adjustable panels that keep things in place and make the most of every centimetre.</p>
+            <p class="part-meta">Included · spare set €25</p>
+          </article>
+        </div>
+
+        <dl class="stats">
+          <div class="reveal"><dt>4.4 kg</dt><dd>Aluminium shell, motors and battery included</dd></div>
+          <div class="reveal" style="--d:.08s"><dt>IPX4</dt><dd>Sealed, splash-proof electronics</dd></div>
+          <div class="reveal" style="--d:.16s"><dt>37 Wh</dt><dd>Removable battery, airline approved</dd></div>
+          <div class="reveal" style="--d:.24s"><dt>2 years</dt><dd>Warranty and repair service</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         7. COMPARATIVA
+         ===================================================== -->
+    <section class="section t-porcelain" id="compare" aria-labelledby="compare-title">
+      <div class="container container--narrow">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Compare</p>
+          <h2 id="compare-title" class="reveal" style="--d:.06s">A regular suitcase, <em>and ORBIT</em>.</h2>
+        </header>
+
+        <div class="compare-wrap reveal">
+          <table class="compare" role="table">
+            <caption class="sr-only">Comparison between a regular suitcase and ORBIT</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader"><span class="sr-only">Feature</span></th>
+                <th scope="col" role="columnheader">Regular suitcase</th>
+                <th scope="col" role="columnheader">ORBIT</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Follows you hands-free</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>No</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Follow-me mode</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Knows where it is</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>Only on the carousel</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Live GPS, worldwide</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Weight before the airport</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>Guesswork</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Built-in scale and alerts</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Battery</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>None</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>37 Wh, removable</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Repairs</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>Send it away, wait weeks</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Swap the part at home</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-label="Regular">€150–350</td><td role="cell" data-label="ORBIT">From €499</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         8. TIENDA — ficha de producto
+         ===================================================== -->
+    <section class="section t-white section-shop" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <p class="breadcrumb reveal">Shop <span aria-hidden="true">/</span> Smart luggage <span aria-hidden="true">/</span> <span data-size-label>Cabin</span></p>
+
+        <div class="product">
+          <div class="product-media reveal">
+            <div class="product-stage" data-stage data-color="silver" data-size="cabin">
+              <span class="stage-tag" data-stage-dims>55 × 40 × 20 cm</span>
+              <!-- El modelo cambia con la talla y se tiñe con el acabado elegido -->
+              <model-viewer class="mv mv--product" data-model="cabina" data-product-mv data-lazy
+                style="--poster: url('assets/models/poster-cabina.webp')" poster="assets/models/poster-cabina.webp"
+                alt="ORBIT Cabin in Silver, 3D view. Drag to rotate it."
+                camera-orbit="32deg 80deg auto" min-camera-orbit="auto 55deg auto" max-camera-orbit="auto 100deg auto"
+                field-of-view="24deg" camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="100"
+                ar ar-modes="webxr scene-viewer quick-look" loading="lazy">
+                <button class="ar-btn" slot="ar-button" type="button">View in your space</button>
+                <div class="mv-progress" slot="progress-bar"><span></span></div>
+              </model-viewer>
+              <span class="stage-hint" aria-hidden="true">Drag to rotate</span>
+            </div>
+          </div>
+
+          <!-- PERSONALIZA: precios, colores, tamaños y accesorios.
+               El JS lee los data-* de estos inputs: cambia los precios SOLO aquí. -->
+          <form class="product-form reveal" style="--d:.1s" data-product-form novalidate>
+            <div class="product-intro">
+              <p class="eyebrow">ORBIT · Smart luggage</p>
+              <h2 class="product-title" id="shop-title"><span data-size-label>Cabin</span></h2>
+              <p class="product-price"><span data-unit-price>€499</span></p>
+              <p class="product-split">or 3 interest-free payments of <span data-split>€166.33</span></p>
+              <p class="product-desc">Brushed aluminium shell, follow-me mode, live GPS, a built-in scale with display, an e-ink luggage tag and a removable 37 Wh battery. VAT included.</p>
+            </div>
+
+            <fieldset class="opt">
+              <legend class="opt-legend">Finish: <span data-color-label>Silver</span></legend>
+              <div class="swatches">
+                <!-- data-tint: color RGB (0–1) que se aplica al aluminio del modelo 3D; vacío = original -->
+                <label class="swatch"><input type="radio" name="color" value="silver" data-label="Silver" data-swatch="#C9CCD1" data-tint="" checked><span class="swatch-chip" style="--c:linear-gradient(135deg,#EDEFF2,#B7BBC2)"></span><span class="sr-only">Silver</span></label>
+                <label class="swatch"><input type="radio" name="color" value="graphite" data-label="Graphite" data-swatch="#34353A" data-tint="0.07 0.07 0.08"><span class="swatch-chip" style="--c:linear-gradient(135deg,#4A4C52,#1E1F22)"></span><span class="sr-only">Graphite</span></label>
+                <label class="swatch"><input type="radio" name="color" value="champagne" data-label="Champagne" data-swatch="#CDB89B" data-tint="0.82 0.7 0.55"><span class="swatch-chip" style="--c:linear-gradient(135deg,#E8DAC4,#B79E7C)"></span><span class="sr-only">Champagne</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="opt">
+              <legend class="opt-legend">Size</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="size" value="cabin" data-label="Cabin" data-dims="55 × 40 × 20 cm" data-model="cabina" data-price="499" checked>
+                  <span class="choice-mark" aria-hidden="true"></span>
+                  <span class="choice-body"><span class="choice-title">Cabin</span><span class="choice-meta">55 × 40 × 20 cm · 36 L · 4.4 kg</span></span>
+                  <span class="choice-price">€499</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="size" value="checkin" data-label="Check-In" data-dims="75 × 52 × 30 cm" data-model="facturar" data-price="599">
+                  <span class="choice-mark" aria-hidden="true"></span>
+                  <span class="choice-body"><span class="choice-title">Check-In</span><span class="choice-meta">75 × 52 × 30 cm · 95 L · 5.9 kg</span></span>
+                  <span class="choice-price">€599</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="opt">
+              <legend class="opt-legend">Add-ons <span class="opt-hint">Optional</span></legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="checkbox" name="addon" value="cubes" data-name="Packing cube set" data-meta="4 cubes, fits the flex dividers" data-icon="i-cube" data-price="39">
+                  <span class="choice-mark" aria-hidden="true"></span>
+                  <span class="choice-body"><span class="choice-title">Packing cube set</span><span class="choice-meta">4 cubes, fits the flex dividers</span></span>
+                  <span class="choice-price">+€39</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="addon" value="battery" data-name="Spare battery 37 Wh" data-meta="Swap it in seconds on long trips" data-icon="i-bolt" data-price="59">
+                  <span class="choice-mark" aria-hidden="true"></span>
+                  <span class="choice-body"><span class="choice-title">Spare battery 37 Wh</span><span class="choice-meta">Swap it in seconds on long trips</span></span>
+                  <span class="choice-price">+€59</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="addon" value="cover" data-name="Protective cover" data-meta="Stretch fabric, machine washable" data-icon="i-shield" data-price="29">
+                  <span class="choice-mark" aria-hidden="true"></span>
+                  <span class="choice-body"><span class="choice-title">Protective cover</span><span class="choice-meta">Stretch fabric, machine washable</span></span>
+                  <span class="choice-price">+€29</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="buy-row">
+              <div class="qty">
+                <button type="button" class="qty-btn" data-qty-dec aria-label="Decrease quantity"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <label class="sr-only" for="qty">Quantity</label>
+                <input class="qty-input" id="qty" name="qty" type="number" inputmode="numeric" min="1" max="9" value="1" data-qty>
+                <button type="button" class="qty-btn" data-qty-inc aria-label="Increase quantity"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+              <button class="btn btn-primary buy-add" type="submit">Add to bag · <span data-form-total>€499</span></button>
+            </div>
+            <button class="btn btn-ghost btn-block" type="button" data-buy-now>Buy now</button>
+
+            <p class="product-stock"><span class="live-dot" aria-hidden="true"></span><span data-eta>In stock · delivered in 3–5 working days</span></p>
+
+            <ul class="perks" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>Free EU shipping</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg>100-day trial, free returns</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Two-year warranty</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Pay in 3, interest-free</li>
+            </ul>
+
+            <!-- Detalles en acordeón -->
+            <div class="acc acc--compact">
+              <div class="acc-item">
+                <h3><button class="acc-btn" type="button" id="pd-btn-1" aria-expanded="false" aria-controls="pd-panel-1"><span>Specifications</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                <div class="acc-panel" id="pd-panel-1" role="region" aria-labelledby="pd-btn-1"><div class="acc-panel-inner">
+                  <dl class="spec-list">
+                    <div><dt>Shell</dt><dd>Brushed aluminium, reinforced corners</dd></div>
+                    <div><dt>Luggage tag</dt><dd>E-ink, updated from the app</dd></div>
+                    <div><dt>Battery</dt><dd>37 Wh, removable</dd></div>
+                    <div><dt>Connectivity</dt><dd>GPS · LTE-M · Bluetooth · UWB</dd></div>
+                    <div><dt>Follow-me</dt><dd>Up to 6 km/h · 6 sensors</dd></div>
+                    <div><dt>Electronics</dt><dd>Sealed, IPX4</dd></div>
+                    <div><dt>Lock</dt><dd>Fingerprint, TSA-approved</dd></div>
+                    <div><dt>Charging</dt><dd>USB-C</dd></div>
+                  </dl>
+                </div></div>
+              </div>
+              <div class="acc-item">
+                <h3><button class="acc-btn" type="button" id="pd-btn-2" aria-expanded="false" aria-controls="pd-panel-2"><span>Delivery and returns</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                <div class="acc-panel" id="pd-panel-2" role="region" aria-labelledby="pd-btn-2"><div class="acc-panel-inner">
+                  <p>Free standard delivery across the EU in 3–5 working days, or express in 1–2 days for €12. You have 100 days to try ORBIT on real trips; returns are free.</p>
+                </div></div>
+              </div>
+              <div class="acc-item">
+                <h3><button class="acc-btn" type="button" id="pd-btn-3" aria-expanded="false" aria-controls="pd-panel-3"><span>In the box</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                <div class="acc-panel" id="pd-panel-3" role="region" aria-labelledby="pd-btn-3"><div class="acc-panel-inner">
+                  <p>ORBIT suitcase with flex dividers, 37 Wh battery, USB-C cable, backup key and dust bag. Two years of global connectivity included in the app.</p>
+                </div></div>
+              </div>
+            </div>
+
+            <p class="product-note">Demo store for a university project: nothing is charged.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         9. TESTIMONIOS (ficticios, marcados como ejemplo)
+         ===================================================== -->
+    <section class="section t-porcelain" id="voices" aria-labelledby="voices-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Beta travellers</p>
+          <h2 id="voices-title" class="reveal" style="--d:.06s">Notes from the first trips.</h2>
+          <p class="notice reveal" style="--d:.12s"><span class="tag">Sample content</span>Fictional testimonials from a simulated beta programme.</p>
+        </header>
+
+        <!-- PERSONALIZA: frases de tus entrevistas o pruebas con usuarios -->
+        <div class="voices">
+          <figure class="voice reveal">
+            <blockquote><p>“Coffee in one hand, phone in the other, and the suitcase just comes along. I didn't know I needed this.”</p></blockquote>
+            <figcaption><strong>Aiko T., 29</strong> UX designer · beta user</figcaption>
+          </figure>
+          <figure class="voice reveal" style="--d:.1s">
+            <blockquote><p>“The weight alert pinged me at home. First trip in years without repacking at the check-in desk.”</p></blockquote>
+            <figcaption><strong>Daniel R., 34</strong> Sales consultant · beta user</figcaption>
+          </figure>
+          <figure class="voice reveal" style="--d:.2s">
+            <blockquote><p>“A wheel cracked in Lisbon. The spare arrived in two days and I changed it in the hotel room.”</p></blockquote>
+            <figcaption><strong>Lucía M., 23</strong> Erasmus student · beta user</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         10. FAQ
+         ===================================================== -->
+    <section class="section t-white" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <header class="section-head faq-head">
+          <p class="eyebrow reveal">Help</p>
+          <h2 id="faq-title" class="reveal" style="--d:.06s">Questions before <em>take-off</em>.</h2>
+          <!-- PERSONALIZA: email de contacto -->
+          <p class="lead reveal" style="--d:.12s">Can't find yours? Write to <a href="mailto:hello@orbit.example">hello@orbit.example</a>.</p>
+        </header>
+
+        <div class="acc reveal">
+          <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1"><span>How does follow-me mode work, and where can I use it?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1"><div class="acc-panel-inner">
+              <p>Ultra-wideband sensors pair with your phone so ORBIT can follow you at walking pace on flat floors: terminals, stations, hotel lobbies. It keeps the distance you choose in the app, steers around obstacles and stops on its own before stairs and escalators, or if you get more than two metres ahead.</p>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"><span>Can I take it on board, with the battery?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2"><div class="acc-panel-inner">
+              <p>Yes. The Cabin size (55 × 40 × 20 cm) fits the limits of most European airlines, and the 37 Wh battery is well under the 100 Wh limit for lithium batteries. If a bag has to go in the hold, the battery slides out in one click so you can keep it with you.</p>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3"><span>What happens if the battery runs out or the tech fails?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3"><div class="acc-panel-inner">
+              <p>ORBIT is designed to stay useful. Without power it rolls, locks and opens like a regular suitcase, with a backup key. The app keeps its last known location, warns you at 20% and 10% battery, and its self-diagnosis tells you if a wheel, motor or sensor needs attention.</p>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4"><span>How do repairs work?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4"><div class="acc-panel-inner">
+              <p>Wheels, handle and battery are modular. Order the spare part from the app and swap it at home in minutes. For anything else, our repair service collects the suitcase from your door. Repairs during the two-year warranty are free.</p>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5"><span>How long does delivery take, and can I return it?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5"><div class="acc-panel-inner">
+              <p>Standard delivery is free in the EU and takes 3–5 working days; express takes 1–2 days for €12. You have 100 days to try it. If it's not for you, we collect it for free and refund the full price.</p>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-6" aria-expanded="false" aria-controls="faq-panel-6"><span>Do I need a subscription?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-6" role="region" aria-labelledby="faq-btn-6"><div class="acc-panel-inner">
+              <p>No. The app is free and two years of global connectivity are included. After that, worldwide live tracking costs €2.99 a month. Follow-me, the scale and Bluetooth tracking stay free.</p>
+            </div></div>
+          </div>
+          <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-7" aria-expanded="false" aria-controls="faq-panel-7"><span>How can I pay?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-7" role="region" aria-labelledby="faq-btn-7"><div class="acc-panel-inner">
+              <p>By card, PayPal or Bizum, or in three interest-free instalments. Prices include VAT. In this demo store no payment is processed.</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       11. FOOTER
+       ===================================================== -->
+  <footer class="site-footer t-night">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="footer-big">Walk lighter. <em>It follows.</em></p>
+        <a class="btn btn-light" href="#shop">Shop ORBIT · from €499</a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark wordmark--footer" href="#top" aria-label="ORBIT, back to top">ORBIT</a>
+          <p>Smart luggage that follows you, knows where it is and is built to be repaired.</p>
+        </div>
+        <nav class="footer-col" aria-label="Explore">
+          <p class="footer-title">Explore</p>
+          <ul role="list">
+            <li><a href="#explore">Explore in 3D</a></li>
+            <li><a href="#follow">Follow-me</a></li>
+            <li><a href="#app">The app</a></li>
+            <li><a href="#sizes">Sizes</a></li>
+            <li><a href="#shop">Shop</a></li>
+          </ul>
+        </nav>
+        <!-- PERSONALIZA: páginas de ayuda reales si las creáis -->
+        <nav class="footer-col" aria-label="Help">
+          <p class="footer-title">Help</p>
+          <ul role="list">
+            <li><a href="#faq">Shipping and delivery</a></li>
+            <li><a href="#faq">Returns</a></li>
+            <li><a href="#faq">Repairs and warranty</a></li>
+            <li><a href="mailto:hello@orbit.example">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <p class="footer-title">Follow the journey</p>
+          <!-- PERSONALIZA: enlaces reales a vuestras redes -->
+          <ul class="footer-social" role="list">
+            <li><a href="#" aria-label="ORBIT on Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+            <li><a href="#" aria-label="ORBIT on TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+            <li><a href="#" aria-label="ORBIT on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="#" aria-label="ORBIT on X"><svg class="icon" aria-hidden="true"><use href="#i-xsocial"/></svg></a></li>
+          </ul>
+          <p class="footer-pay">Card · PayPal · Bizum · Pay in 3</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p lang="es"><strong>Proyecto académico – Universidad de Zaragoza</strong> · Entrepreneurship, método Lag-User</p>
+        <p>ORBIT is a fictional brand. This is a demo store: no products are sold, no payments are processed and no data leaves your browser.</p>
+        <p>© <span data-year>2026</span> ORBIT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       12. BARRA DE COMPRA FIJA (solo móvil)
+       ===================================================== -->
+  <div class="buybar" data-buybar aria-hidden="true" inert>
+    <div class="buybar-info"><strong>ORBIT</strong><span>From €499 · Free EU shipping</span></div>
+    <a class="btn btn-primary btn-sm" href="#shop">Shop</a>
+  </div>
+
+  <!-- =====================================================
+       13. BOLSA DE LA COMPRA (panel lateral)
+       ===================================================== -->
+  <dialog class="drawer t-white" id="cart" aria-labelledby="cart-title">
+    <div class="drawer-inner">
+      <header class="drawer-head">
+        <h2 class="drawer-title" id="cart-title">Your bag <span data-cart-count-label>(0)</span></h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close bag"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <p class="drawer-perk"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>Free EU shipping and 100 days to try it</p>
+
+      <div class="drawer-body">
+        <ul class="cart-list" role="list" data-cart-list></ul>
+        <div class="cart-empty" data-cart-empty>
+          <p class="cart-empty-title">Your bag is empty.</p>
+          <p>ORBIT is waiting at the gate.</p>
+          <a class="btn btn-primary" href="#shop" data-close>Shop ORBIT</a>
+        </div>
+        <div class="upsell" data-upsell hidden>
+          <p class="upsell-title">Complete your kit</p>
+          <ul class="upsell-list" role="list" data-upsell-list></ul>
+        </div>
+      </div>
+
+      <footer class="drawer-foot" data-cart-foot hidden>
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd data-cart-subtotal>€0</dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div class="totals-total"><dt>Total <small>VAT included</small></dt><dd data-cart-total>€0</dd></div>
+        </dl>
+        <button class="btn btn-primary btn-block" type="button" data-go-checkout>Checkout</button>
+        <p class="form-hint">Demo store: nothing is charged.</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- =====================================================
+       14. CHECKOUT (simulado: no pide tarjeta ni envía nada)
+       ===================================================== -->
+  <dialog class="modal t-white" id="checkout" aria-labelledby="checkout-title">
+    <div class="modal-inner">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Checkout · Demo store</p>
+          <h2 class="modal-title" id="checkout-title">Almost on board.</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close aria-label="Close checkout"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+
+      <form class="checkout" data-checkout-form novalidate>
+        <div class="checkout-fields">
+          <fieldset class="co-group">
+            <legend>1 · Contact</legend>
+            <div class="field">
+              <label for="co-email">Email</label>
+              <input id="co-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="co-email-err">
+              <p class="field-error" id="co-email-err"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="co-group">
+            <legend>2 · Shipping address</legend>
+            <div class="field-grid">
+              <div class="field field--full">
+                <label for="co-name">Full name</label>
+                <input id="co-name" name="name" type="text" autocomplete="name" required aria-describedby="co-name-err">
+                <p class="field-error" id="co-name-err"></p>
+              </div>
+              <div class="field field--full">
+                <label for="co-address">Street and number</label>
+                <input id="co-address" name="address" type="text" autocomplete="street-address" required aria-describedby="co-address-err">
+                <p class="field-error" id="co-address-err"></p>
+              </div>
+              <div class="field">
+                <label for="co-city">City</label>
+                <input id="co-city" name="city" type="text" autocomplete="address-level2" required aria-describedby="co-city-err">
+                <p class="field-error" id="co-city-err"></p>
+              </div>
+              <div class="field">
+                <label for="co-postcode">Postcode</label>
+                <input id="co-postcode" name="postcode" type="text" autocomplete="postal-code" required aria-describedby="co-postcode-err">
+                <p class="field-error" id="co-postcode-err"></p>
+              </div>
+              <div class="field field--full">
+                <label for="co-country">Country</label>
+                <select id="co-country" name="country" autocomplete="country-name" required aria-describedby="co-country-err">
+                  <option value="Spain" selected>Spain</option>
+                  <option value="Portugal">Portugal</option>
+                  <option value="France">France</option>
+                  <option value="Italy">Italy</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Netherlands">Netherlands</option>
+                  <option value="Belgium">Belgium</option>
+                  <option value="Ireland">Ireland</option>
+                  <option value="Other EU country">Other EU country</option>
+                </select>
+                <p class="field-error" id="co-country-err"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- PERSONALIZA: opciones y precios de envío -->
+          <fieldset class="co-group">
+            <legend>3 · Delivery</legend>
+            <div class="choices">
+              <label class="choice">
+                <input type="radio" name="delivery" value="standard" data-price="0" data-min="3" data-max="5" checked>
+                <span class="choice-mark" aria-hidden="true"></span>
+                <span class="choice-body"><span class="choice-title">Standard</span><span class="choice-meta">3–5 working days</span></span>
+                <span class="choice-price">Free</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="delivery" value="express" data-price="12" data-min="1" data-max="2">
+                <span class="choice-mark" aria-hidden="true"></span>
+                <span class="choice-body"><span class="choice-title">Express</span><span class="choice-meta">1–2 working days</span></span>
+                <span class="choice-price">€12</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="co-group">
+            <legend>4 · Payment</legend>
+            <div class="choices choices--row">
+              <label class="choice choice--compact"><input type="radio" name="payment" value="card" checked><span class="choice-mark" aria-hidden="true"></span><span class="choice-title">Card</span></label>
+              <label class="choice choice--compact"><input type="radio" name="payment" value="paypal"><span class="choice-mark" aria-hidden="true"></span><span class="choice-title">PayPal</span></label>
+              <label class="choice choice--compact"><input type="radio" name="payment" value="bizum"><span class="choice-mark" aria-hidden="true"></span><span class="choice-title">Bizum</span></label>
+              <label class="choice choice--compact"><input type="radio" name="payment" value="pay3"><span class="choice-mark" aria-hidden="true"></span><span class="choice-title">Pay in 3</span></label>
+            </div>
+            <p class="co-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>This demo never asks for card details and no payment is processed. A real store would take you to the payment provider's secure page at this step.</span></p>
+          </fieldset>
+        </div>
+
+        <aside class="checkout-summary" aria-labelledby="summary-title">
+          <h3 class="summary-title" id="summary-title">Order summary</h3>
+          <ul class="summary-list" role="list" data-sum-list></ul>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd data-sum-subtotal>€0</dd></div>
+            <div><dt>Shipping</dt><dd data-sum-shipping>Free</dd></div>
+            <div class="totals-total"><dt>Total <small>VAT included</small></dt><dd data-sum-total>€0</dd></div>
+          </dl>
+          <button class="btn btn-primary btn-block" type="submit">Place order · <span data-sum-total-btn>€0</span></button>
+          <p class="form-hint">Demo only: nothing is charged and no data leaves your browser.</p>
+        </aside>
+      </form>
+
+      <!-- Confirmación del pedido: tarjeta de embarque -->
+      <div class="order-done" data-order-done tabindex="-1" aria-labelledby="order-done-title" hidden>
+        <div class="ticket t-night">
+          <div class="ticket-main">
+            <div class="ticket-top"><span class="ticket-brand">ORBIT</span><span>Boarding pass · Order confirmed</span></div>
+            <p class="ticket-title" id="order-done-title">You're on board, <span data-done-name>traveller</span>.</p>
+            <div class="ticket-route">
+              <div><span class="ticket-label">From</span><span class="ticket-code">ZAZ</span><span class="ticket-small">Warehouse</span></div>
+              <span class="ticket-line" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+              <div class="ticket-to"><span class="ticket-label">To</span><span class="ticket-code" data-done-code>YOU</span><span class="ticket-small" data-done-city>Your door</span></div>
+            </div>
+            <dl class="ticket-meta">
+              <div><dt>Order</dt><dd data-done-order>ORB-000000</dd></div>
+              <div><dt>Arrives</dt><dd data-done-eta>—</dd></div>
+              <div><dt>Items</dt><dd data-done-items>1</dd></div>
+              <div><dt>Total</dt><dd data-done-total>€0</dd></div>
+            </dl>
+          </div>
+          <div class="ticket-stub">
+            <p>We'd send the receipt and tracking link to <strong data-done-email>you</strong>.</p>
+            <p class="form-hint">Demo store: no email was sent, nothing was charged and your details were not stored.</p>
+            <div class="barcode" aria-hidden="true"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="button" data-close>Back to ORBIT</button>
+      </div>
+    </div>
+  </dialog>
+
+</body>
+</html>

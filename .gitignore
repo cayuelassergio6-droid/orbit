@@ -1,0 +1,3 @@
+.DS_Store
+# Copias en base64 solo para abrir con doble clic; en el hosting se usan los .glb
+assets/models/*.glb.js
