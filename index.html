@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- PERSONALIZA: título y descripción para buscadores y redes -->
-  <title>ORBIT — The suitcase that follows you</title>
-  <meta name="description" content="ORBIT is the brushed-aluminium smart suitcase that follows you hands-free, tracks itself, weighs itself and runs on a removable battery. Explore it in 3D. Free EU shipping, 100-day trial. From €499.">
+  <title>ORBIT — The check-in suitcase that follows you</title>
+  <meta name="description" content="ORBIT is the brushed-aluminium smart check-in suitcase: 95 litres that follow you hands-free, track themselves to the baggage belt and weigh themselves before you leave. Explore it in 3D. Free EU shipping, 100-day trial. €599.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ORBIT — The suitcase that follows you">
-  <meta property="og:description" content="Brushed aluminium, follow-me mode, live GPS, a built-in scale and a removable 37 Wh battery. All in one app.">
-  <meta property="og:image" content="assets/models/poster-cabina.webp">
+  <meta property="og:title" content="ORBIT — The check-in suitcase that follows you">
+  <meta property="og:description" content="A 95-litre check-in suitcase in brushed aluminium, with follow-me mode, live tracking to the baggage belt, a built-in scale and a removable 37 Wh battery.">
+  <meta property="og:image" content="assets/models/poster-facturar.webp">
   <!-- PERSONALIZA: imagen para redes (1200×630, JPG/PNG) cuando la tengas -->
   <!-- <meta property="og:image" content="assets/og-cover.jpg"> -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261127">
+  <link rel="stylesheet" href="styles.css?v=20261128">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="script.js?v=20261127" defer></script>
+  <script src="script.js?v=20261128" defer></script>
   <!-- Visor 3D (Google model-viewer). Si no carga, se ve la imagen fija del producto -->
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
@@ -72,7 +72,7 @@
           <li><a href="#explore">Explore</a></li>
           <li><a href="#follow">Follow-me</a></li>
           <li><a href="#app">The app</a></li>
-          <li><a href="#sizes">Sizes</a></li>
+          <li><a href="#checkin">Check-in</a></li>
           <li><a href="#shop">Shop</a></li>
         </ul>
       </nav>
@@ -96,10 +96,10 @@
          ===================================================== -->
     <section class="hero t-porcelain" id="top" aria-labelledby="hero-title">
       <div class="container hero-copy">
-        <p class="eyebrow reveal">ORBIT · Smart luggage</p>
+        <p class="eyebrow reveal">ORBIT · Smart check-in luggage</p>
         <!-- PERSONALIZA: titular -->
         <h1 class="hero-title reveal" id="hero-title" style="--d:.08s">The suitcase that <em>follows</em>&nbsp;you.</h1>
-        <p class="hero-sub reveal" style="--d:.16s">Brushed aluminium, hands-free follow-me mode, live location and a built-in scale, with a battery that never leaves you stranded. All in one app.</p>
+        <p class="hero-sub reveal" style="--d:.16s">A 95-litre check-in suitcase in brushed aluminium. It follows you hands-free, tracks itself to the baggage belt and weighs itself before you leave home. All in one app.</p>
         <div class="hero-actions reveal" style="--d:.24s">
           <a class="btn btn-primary" href="#shop">Shop ORBIT</a>
           <a class="link-arrow" href="#follow">See it follow <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -109,9 +109,9 @@
       <div class="hero-stage reveal" style="--d:.2s" data-hero-follow>
         <p class="hero-chip" aria-hidden="true"><span class="live-dot"></span>Locked on · following you</p>
         <!-- Modelo 3D: se gira hacia el cursor y se puede arrastrar -->
-        <model-viewer class="mv mv--hero" data-model="cabina" data-hero-mv
-          style="--poster: url('assets/models/poster-cabina.webp')" poster="assets/models/poster-cabina.webp"
-          alt="ORBIT Cabin in brushed aluminium, shown in 3D. Drag to rotate it."
+        <model-viewer class="mv mv--hero" data-model="facturar" data-hero-mv
+          style="--poster: url('assets/models/poster-facturar.webp')" poster="assets/models/poster-facturar.webp"
+          alt="ORBIT Check-In in brushed aluminium, shown in 3D. Drag to rotate it."
           camera-orbit="30deg 80deg auto" min-camera-orbit="auto 62deg auto" max-camera-orbit="auto 96deg auto"
           field-of-view="24deg" camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="120" loading="eager">
           <div class="mv-progress" slot="progress-bar"><span></span></div>
@@ -120,7 +120,7 @@
       </div>
 
       <ul class="hero-meta container" role="list">
-        <li><span>From</span> €499</li>
+        <li><span>Price</span> €599</li>
         <li><span>Shipping</span> Free in the EU</li>
         <li><span>Trial</span> 100 days</li>
       </ul>
@@ -146,7 +146,7 @@
             <p class="pillar-problem">Limited capacity, fragile electronics and airline rules on lithium batteries.</p>
             <p class="pillar-label">Our answer</p>
             <ul class="pillar-list" role="list">
-              <li>Swappable 37 Wh battery, well under the 100 Wh airline limit</li>
+              <li>Removable 37 Wh battery that flies with you while the case goes in the hold</li>
               <li>Low-power mode and battery alerts in the app</li>
               <li>Self-diagnosis that warns you before something fails</li>
               <li>Still a perfectly good suitcase if the tech is off</li>
@@ -167,15 +167,15 @@
           </article>
           <article class="pillar reveal" style="--d:.2s">
             <p class="pillar-num">03</p>
-            <h3>Light, and made to fit</h3>
+            <h3>Made for the hold</h3>
             <p class="pillar-label">The problem</p>
-            <p class="pillar-problem">Motors and batteries add weight, and cabins have fixed sizes and limits.</p>
+            <p class="pillar-problem">Motors and batteries add weight, and cabin bags have tight size and weight limits.</p>
             <p class="pillar-label">Our answer</p>
             <ul class="pillar-list" role="list">
-              <li>4.4 kg brushed aluminium shell, motors included</li>
-              <li>Standard cabin size: 55 × 40 × 20 cm</li>
-              <li>Adjustable dividers that save space</li>
-              <li>Live weight alerts before you leave home</li>
+              <li>A check-in suitcase, so cabin weight limits never apply</li>
+              <li>5.9 kg with motors and battery, in line with other aluminium check-in cases</li>
+              <li>Follow-me mode: you never pull it or lift it into a bin</li>
+              <li>Built-in scale that warns you before you pass 23 kg</li>
             </ul>
           </article>
         </div>
@@ -190,27 +190,27 @@
         <header class="section-head section-head--center">
           <p class="eyebrow reveal">Explore in 3D</p>
           <h2 id="explore-title" class="reveal" style="--d:.06s">Every detail <em>has a job</em>.</h2>
-          <p class="lead reveal" style="--d:.12s">Drag to turn it and tap a point to look closer. This is the ORBIT Cabin, straight from our 3D model.</p>
+          <p class="lead reveal" style="--d:.12s">Drag to turn it and tap a point to look closer. This is ORBIT Check-In, straight from our 3D model.</p>
         </header>
 
         <div class="explore-layout" data-explore>
           <div class="explore-stage reveal">
             <!-- PERSONALIZA: posición de cada punto (data-position) y encuadre de cámara (data-orbit / data-target) -->
-            <model-viewer class="mv mv--explore" data-model="cabina" data-lazy
-              style="--poster: url('assets/models/poster-cabina.webp')" poster="assets/models/poster-cabina.webp"
-              alt="Interactive 3D model of the ORBIT Cabin with eight highlighted features"
-              camera-orbit="32deg 78deg 2.1m" camera-target="0m 0.37m 0m" field-of-view="24deg"
-              min-camera-orbit="auto 30deg 0.5m" max-camera-orbit="auto 105deg 2.4m"
+            <model-viewer class="mv mv--explore" data-model="facturar" data-lazy
+              style="--poster: url('assets/models/poster-facturar.webp')" poster="assets/models/poster-facturar.webp"
+              alt="Interactive 3D model of ORBIT Check-In with eight highlighted features"
+              camera-orbit="32deg 78deg 2.8m" camera-target="0m 0.5m 0m" field-of-view="24deg"
+              min-camera-orbit="auto 30deg 0.5m" max-camera-orbit="auto 105deg 3.2m"
               camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="90"
               auto-rotate rotation-per-second="8deg" auto-rotate-delay="2500" loading="lazy">
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-eink" data-feature="eink" data-position="0.098m 0.445m 0.104m" data-normal="0m 0m 1m" data-orbit="14deg 84deg 1m" data-target="0.098m 0.44m 0.1m" aria-label="E-ink luggage tag"><span>1</span></button>
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-scale" data-feature="scale" data-position="-0.088m 0.556m 0.07m" data-normal="0m 1m 0m" data-orbit="-18deg 42deg 1m" data-target="-0.088m 0.55m 0.06m" aria-label="Built-in scale"><span>2</span></button>
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-finger" data-feature="finger" data-position="0.212m 0.166m 0.013m" data-normal="1m 0m 0m" data-orbit="84deg 84deg 0.85m" data-target="0.21m 0.165m 0.035m" aria-label="Fingerprint lock"><span>3</span></button>
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-battery" data-feature="battery" data-position="0.208m 0.125m 0.062m" data-normal="1m 0m 0m" data-orbit="84deg 84deg 0.85m" data-target="0.21m 0.165m 0.035m" aria-label="Removable battery and USB-C"><span>4</span></button>
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-led" data-feature="led" data-position="0m 0.136m 0.104m" data-normal="0m 0m 1m" data-orbit="6deg 88deg 1.05m" data-target="0m 0.17m 0.1m" aria-label="Light bar"><span>5</span></button>
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-wheels" data-feature="wheels" data-position="0.15m 0.03m 0.078m" data-normal="0m 0m 1m" data-orbit="36deg 98deg 0.95m" data-target="0.12m 0.06m 0.05m" aria-label="Silent double wheels"><span>6</span></button>
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-handle" data-feature="handle" data-position="0m 0.752m -0.045m" data-normal="0m 1m 0m" data-orbit="25deg 62deg 1.15m" data-target="0m 0.68m -0.02m" aria-label="Telescopic handle"><span>7</span></button>
-              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-shell" data-feature="shell" data-position="-0.12m 0.33m 0.106m" data-normal="0m 0m 1m" data-orbit="-32deg 80deg 1.5m" data-target="0m 0.32m 0m" aria-label="Aluminium shell"><span>8</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-eink" data-feature="eink" data-position="0.098m 0.602m 0.154m" data-normal="0m 0m 1m" data-orbit="14deg 84deg 1m" data-target="0.098m 0.597m 0.15m" aria-label="E-ink luggage tag"><span>1</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-scale" data-feature="scale" data-position="-0.088m 0.756m 0.07m" data-normal="0m 1m 0m" data-orbit="-18deg 42deg 1m" data-target="-0.088m 0.75m 0.06m" aria-label="Built-in scale"><span>2</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-finger" data-feature="finger" data-position="0.272m 0.209m 0.013m" data-normal="1m 0m 0m" data-orbit="84deg 84deg 0.85m" data-target="0.27m 0.208m 0.035m" aria-label="Fingerprint lock"><span>3</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-battery" data-feature="battery" data-position="0.268m 0.166m 0.062m" data-normal="1m 0m 0m" data-orbit="84deg 84deg 0.85m" data-target="0.27m 0.208m 0.035m" aria-label="Removable battery and USB-C"><span>4</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-led" data-feature="led" data-position="0m 0.166m 0.154m" data-normal="0m 0m 1m" data-orbit="6deg 88deg 1.05m" data-target="0m 0.2m 0.15m" aria-label="Light bar"><span>5</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-wheels" data-feature="wheels" data-position="0.21m 0.03m 0.128m" data-normal="0m 0m 1m" data-orbit="36deg 98deg 0.95m" data-target="0.18m 0.06m 0.1m" aria-label="Silent double wheels"><span>6</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-handle" data-feature="handle" data-position="0m 1.012m -0.045m" data-normal="0m 1m 0m" data-orbit="25deg 62deg 1.15m" data-target="0m 0.94m -0.02m" aria-label="Telescopic handle"><span>7</span></button>
+              <button class="hotspot" type="button" data-visibility-attribute="visible" slot="hotspot-shell" data-feature="shell" data-position="-0.156m 0.44m 0.156m" data-normal="0m 0m 1m" data-orbit="-32deg 80deg 1.9m" data-target="0m 0.44m 0m" aria-label="Aluminium shell"><span>8</span></button>
               <div class="mv-progress" slot="progress-bar"><span></span></div>
             </model-viewer>
             <button class="explore-reset" type="button" data-explore-reset>Full view</button>
@@ -218,12 +218,12 @@
           </div>
 
           <ol class="explore-list reveal" style="--d:.1s" role="list">
-            <li><button class="explore-item" type="button" data-feature="eink" aria-pressed="false"><span class="explore-num">01</span><span class="explore-text"><strong>E-ink luggage tag</strong><span>Your name, flight and a QR code on the front, updated from the app. No paper tags, ever.</span></span></button></li>
-            <li><button class="explore-item" type="button" data-feature="scale" aria-pressed="false"><span class="explore-num">02</span><span class="explore-text"><strong>Built-in scale</strong><span>Lift it by the handle and the weight appears on the top display, and in the app.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="eink" aria-pressed="false"><span class="explore-num">01</span><span class="explore-text"><strong>E-ink luggage tag</strong><span>Your name, flight and a QR code on the front, updated from the app. No paper tags at the check-in desk.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="scale" aria-pressed="false"><span class="explore-num">02</span><span class="explore-text"><strong>Built-in scale</strong><span>Lift it by the handle and the weight appears on the top display and in the app, measured against your 23 kg allowance.</span></span></button></li>
             <li><button class="explore-item" type="button" data-feature="finger" aria-pressed="false"><span class="explore-num">03</span><span class="explore-text"><strong>Fingerprint lock</strong><span>Opens with your thumb, with up to ten fingerprints. TSA-approved, with a backup key.</span></span></button></li>
-            <li><button class="explore-item" type="button" data-feature="battery" aria-pressed="false"><span class="explore-num">04</span><span class="explore-text"><strong>Removable battery and USB-C</strong><span>The 37 Wh battery slides out from the side for security checks. USB-C charges it, and your phone.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="battery" aria-pressed="false"><span class="explore-num">04</span><span class="explore-text"><strong>Removable battery and USB-C</strong><span>The 37 Wh battery slides out from the side at check-in and flies with you in the cabin. USB-C charges it, and your phone.</span></span></button></li>
             <li><button class="explore-item" type="button" data-feature="led" aria-pressed="false"><span class="explore-num">05</span><span class="explore-text"><strong>Light bar</strong><span>Glows softly while ORBIT follows you, so the people around you know it is moving.</span></span></button></li>
-            <li><button class="explore-item" type="button" data-feature="wheels" aria-pressed="false"><span class="explore-num">06</span><span class="explore-text"><strong>Silent double wheels</strong><span>360° double spinners on sealed bearings. Replace a wheel at home in two minutes.</span></span></button></li>
+            <li><button class="explore-item" type="button" data-feature="wheels" aria-pressed="false"><span class="explore-num">06</span><span class="explore-text"><strong>Silent double wheels</strong><span>360° double spinners on sealed bearings, made for baggage handling. Replace a wheel at home in two minutes.</span></span></button></li>
             <li><button class="explore-item" type="button" data-feature="handle" aria-pressed="false"><span class="explore-num">07</span><span class="explore-text"><strong>Telescopic handle</strong><span>Brushed aluminium, four heights, with the scale sensor built into the grip.</span></span></button></li>
             <li><button class="explore-item" type="button" data-feature="shell" aria-pressed="false"><span class="explore-num">08</span><span class="explore-text"><strong>Aluminium shell</strong><span>Brushed aluminium with reinforced corners, steel screws and our signature rose seam.</span></span></button></li>
           </ol>
@@ -239,7 +239,7 @@
         <header class="section-head">
           <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span>Follow-me mode</p>
           <h2 id="follow-title" class="follow-title reveal" style="--d:.06s">It follows <em>you</em>.</h2>
-          <p class="lead reveal" style="--d:.12s">Ultra-wideband sensors lock onto your phone. ORBIT rolls beside you at walking pace, keeps its distance, steers around people and stops before stairs. Scroll to walk through the terminal.</p>
+          <p class="lead reveal" style="--d:.12s">Ultra-wideband sensors lock onto your phone, so a fully packed check-in case rolls behind you at walking pace, from the car park to the desk and from the belt to the taxi. It keeps its distance, steers around people and stops before stairs. Scroll to walk through the terminal.</p>
         </header>
       </div>
 
@@ -342,17 +342,17 @@
           <div class="app-tabs reveal" role="tablist" aria-label="App features" aria-orientation="vertical">
             <button class="app-tab" type="button" role="tab" id="tab-locate" aria-controls="panel-locate" aria-selected="true">
               <span class="app-tab-num">01</span>
-              <span class="app-tab-text"><strong>Live location</strong><span>GPS, LTE-M and Bluetooth. Follow it on the map from check-in to the baggage belt.</span></span>
+              <span class="app-tab-text"><strong>Live location</strong><span>GPS, LTE-M and Bluetooth, plus a tracker cell that stays on in the hold. Follow it from the check-in desk to the baggage belt.</span></span>
               <span class="app-tab-progress" aria-hidden="true"></span>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-weight" aria-controls="panel-weight" aria-selected="false" tabindex="-1">
               <span class="app-tab-num">02</span>
-              <span class="app-tab-text"><strong>Live weight</strong><span>Lift the handle to weigh it. The app warns you before you go over your airline's limit.</span></span>
+              <span class="app-tab-text"><strong>Live weight</strong><span>Lift the handle to weigh it. The app warns you before you go over your airline's 23 kg allowance.</span></span>
               <span class="app-tab-progress" aria-hidden="true"></span>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-battery" aria-controls="panel-battery" aria-selected="false" tabindex="-1">
               <span class="app-tab-num">03</span>
-              <span class="app-tab-text"><strong>Battery status</strong><span>Charge level, low-power mode and alerts at 20% and 10%. Removable, 37 Wh.</span></span>
+              <span class="app-tab-text"><strong>Battery status</strong><span>Charge level, low-power mode and alerts at 20% and 10%. 37 Wh, removable for check-in.</span></span>
               <span class="app-tab-progress" aria-hidden="true"></span>
             </button>
             <button class="app-tab" type="button" role="tab" id="tab-follow" aria-controls="panel-follow" aria-selected="false" tabindex="-1">
@@ -374,7 +374,7 @@
 
               <!-- Pantalla 1: localización -->
               <div class="app-panel" role="tabpanel" id="panel-locate" aria-labelledby="tab-locate">
-                <p class="ap-kicker">ORBIT Cabin · Silver</p>
+                <p class="ap-kicker">ORBIT Check-In · Silver</p>
                 <p class="ap-title">Located</p>
                 <svg class="ap-map" viewBox="0 0 260 210" aria-hidden="true" focusable="false">
                   <rect width="260" height="210" rx="18" fill="#17181B"/>
@@ -456,55 +456,69 @@
     </section>
 
     <!-- =====================================================
-         6b. DOS TAMAÑOS — los dos modelos 3D a escala real
+         6b. HECHA PARA FACTURAR — una sola talla, pensada para la bodega
          ===================================================== -->
-    <section class="section t-white" id="sizes" aria-labelledby="sizes-title">
+    <section class="section t-white" id="checkin" aria-labelledby="checkin-title">
       <div class="container">
         <header class="section-head section-head--center">
-          <p class="eyebrow reveal">Two sizes</p>
-          <h2 id="sizes-title" class="reveal" style="--d:.06s">Same intelligence. <em>Two journeys.</em></h2>
-          <p class="lead reveal" style="--d:.12s">Both shown at real scale. Turn one and the other turns with it.</p>
+          <p class="eyebrow reveal">Made for check-in</p>
+          <h2 id="checkin-title" class="reveal" style="--d:.06s">One suitcase. <em>The big one.</em></h2>
+          <p class="lead reveal" style="--d:.12s">Motors, sensors and a battery add kilos that a 7–10 kg cabin allowance can't spare. So ORBIT travels in the hold, with 95 litres and a 23 kg allowance, and you never have to carry it: it follows you.</p>
         </header>
-        <!-- PERSONALIZA: medidas, capacidad, peso y precios -->
-        <div class="sizes" data-sizes>
-          <figure class="size reveal">
-            <div class="size-stage">
-              <model-viewer class="mv mv--size" data-model="cabina" data-lazy data-sync
-                style="--poster: url('assets/models/poster-cabina.webp')"
-                alt="ORBIT Cabin at real scale, 3D view"
-                camera-orbit="32deg 80deg 2.8m" camera-target="0m 0.5m 0m" field-of-view="28deg"
-                min-camera-orbit="auto 80deg 2.8m" max-camera-orbit="auto 80deg 2.8m"
-                camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="60" loading="lazy">
-                <div class="mv-progress" slot="progress-bar"><span></span></div>
-              </model-viewer>
-            </div>
+
+        <!-- PERSONALIZA: medidas, capacidad y peso -->
+        <div class="hold">
+          <figure class="hold-drawing reveal">
+            <svg viewBox="0 0 530 450" role="img" aria-label="Technical drawing of ORBIT Check-In, front and side: 75 cm high, 52 cm wide and 30 cm deep" focusable="false">
+              <!-- Vista frontal -->
+              <text class="d-label" x="78" y="34">FRONT</text>
+              <rect class="d-part" x="152" y="57" width="70" height="12" rx="6"/>
+              <rect class="d-body" x="78" y="69" width="218" height="277" rx="16"/>
+              <g class="d-rib"><path d="M96 100H278M96 142H278M96 184H278M96 226H278M96 268H278"/></g>
+              <rect class="d-dark" x="214" y="112" width="28" height="13" rx="2"/>
+              <rect class="d-led" x="145" y="299" width="84" height="4" rx="2"/>
+              <rect class="d-part" x="93" y="350" width="24" height="21" rx="6"/>
+              <rect class="d-part" x="257" y="350" width="24" height="21" rx="6"/>
+
+              <!-- Vista lateral (lado de la batería) -->
+              <text class="d-label" x="380" y="34">SIDE</text>
+              <rect class="d-part" x="415" y="57" width="18" height="12" rx="3"/>
+              <rect class="d-part" x="437" y="58" width="22" height="11" rx="5"/>
+              <rect class="d-body" x="380" y="69" width="126" height="277" rx="16"/>
+              <path class="d-seam" d="M443 69V346"/>
+              <rect class="d-dark" x="460" y="266" width="13" height="37" rx="2"/>
+              <circle class="d-part" cx="452" cy="283" r="4"/>
+              <rect class="d-part" x="388" y="350" width="20" height="21" rx="6"/>
+              <rect class="d-part" x="478" y="350" width="20" height="21" rx="6"/>
+
+              <!-- Cotas -->
+              <g class="d-ext">
+                <path d="M78 377V412M296 377V412M380 377V412M506 377V412M54 56H146M54 371H86"/>
+              </g>
+              <g class="d-dim">
+                <path d="M44 56V371M38 56H50M38 371H50"/>
+                <text x="30" y="213.5" text-anchor="middle" transform="rotate(-90 30 213.5)">75 cm</text>
+                <path d="M78 404H296M78 398V410M296 398V410"/>
+                <text x="187" y="438" text-anchor="middle">52 cm</text>
+                <path d="M380 404H506M380 398V410M506 398V410"/>
+                <text x="443" y="438" text-anchor="middle">30 cm</text>
+              </g>
+            </svg>
             <figcaption>
-              <p class="size-name">Cabin</p>
-              <p class="size-dims">55 × 40 × 20 cm · 36 L · 4.4 kg</p>
-              <p class="size-use">Fits the overhead bins of most airlines.</p>
-              <p class="size-price">€499</p>
-              <a class="link-arrow" href="#shop" data-pick-size="cabin">Choose Cabin <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p class="hold-dims">75 × 52 × 30 cm <span aria-hidden="true">·</span> 95 L <span aria-hidden="true">·</span> 5.9 kg</p>
+              <p class="hold-note">157 cm linear, inside the 158 cm limit most airlines set for checked bags.</p>
             </figcaption>
           </figure>
-          <figure class="size reveal" style="--d:.1s">
-            <div class="size-stage">
-              <model-viewer class="mv mv--size" data-model="facturar" data-lazy data-sync
-                style="--poster: url('assets/models/poster-facturar.webp')"
-                alt="ORBIT Check-In at real scale, 3D view"
-                camera-orbit="32deg 80deg 2.8m" camera-target="0m 0.5m 0m" field-of-view="28deg"
-                min-camera-orbit="auto 80deg 2.8m" max-camera-orbit="auto 80deg 2.8m"
-                camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="60" loading="lazy">
-                <div class="mv-progress" slot="progress-bar"><span></span></div>
-              </model-viewer>
-            </div>
-            <figcaption>
-              <p class="size-name">Check-In</p>
-              <p class="size-dims">75 × 52 × 30 cm · 95 L · 5.9 kg</p>
-              <p class="size-use">For longer trips. Goes in the hold, battery in your pocket.</p>
-              <p class="size-price">€599</p>
-              <a class="link-arrow" href="#shop" data-pick-size="checkin">Choose Check-In <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </figcaption>
-          </figure>
+
+          <div class="hold-copy reveal" style="--d:.1s">
+            <p class="hold-kicker">Check-in day</p>
+            <ol class="hold-steps" role="list">
+              <li><span class="hold-num">01</span><div><strong>Pack</strong><p>95 litres and flex dividers, enough for two weeks away. Lift the handle and the built-in scale shows where you stand against 23 kg.</p></div></li>
+              <li><span class="hold-num">02</span><div><strong>Battery out</strong><p>One click at the desk. Airlines want smart-luggage batteries out of the hold, so the 37 Wh battery flies with you in the cabin.</p></div></li>
+              <li><span class="hold-num">03</span><div><strong>Drop</strong><p>The e-ink tag already shows your name, flight and a QR code. Hand it over and walk to the gate.</p></div></li>
+              <li><span class="hold-num">04</span><div><strong>Collect</strong><p>A tracker cell keeps it on the map down to the baggage belt. Click the battery back in and it follows you out.</p></div></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -534,7 +548,7 @@
               </svg>
             </div>
             <h3>Wheel module</h3>
-            <p>Silent double spinners on sealed bearings. One screw, two minutes.</p>
+            <p>Silent double spinners on sealed bearings, made for baggage handling. One screw, two minutes.</p>
             <p class="part-meta">Spare part · €19</p>
           </article>
           <article class="part reveal" style="--d:.08s">
@@ -548,7 +562,7 @@
               </svg>
             </div>
             <h3>Battery module</h3>
-            <p>37 Wh, under the 100 Wh airline limit. Slides out in one click for security checks.</p>
+            <p>37 Wh, under the 100 Wh airline limit. Slides out in one click before you check the bag in.</p>
             <p class="part-meta">Spare part · €59</p>
           </article>
           <article class="part reveal" style="--d:.16s">
@@ -576,13 +590,13 @@
               </svg>
             </div>
             <h3>Flex dividers</h3>
-            <p>Adjustable panels that keep things in place and make the most of every centimetre.</p>
+            <p>Adjustable panels that keep all 95 litres in place, however the bag is handled.</p>
             <p class="part-meta">Included · spare set €25</p>
           </article>
         </div>
 
         <dl class="stats">
-          <div class="reveal"><dt>4.4 kg</dt><dd>Aluminium shell, motors and battery included</dd></div>
+          <div class="reveal"><dt>2 min</dt><dd>To swap a wheel at home, with one screw</dd></div>
           <div class="reveal" style="--d:.08s"><dt>IPX4</dt><dd>Sealed, splash-proof electronics</dd></div>
           <div class="reveal" style="--d:.16s"><dt>37 Wh</dt><dd>Removable battery, airline approved</dd></div>
           <div class="reveal" style="--d:.24s"><dt>2 years</dt><dd>Warranty and repair service</dd></div>
@@ -612,11 +626,11 @@
             </thead>
             <tbody role="rowgroup">
               <tr role="row"><th scope="row" role="rowheader">Follows you hands-free</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>No</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Follow-me mode</td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Knows where it is</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>Only on the carousel</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Live GPS, worldwide</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Knows where it is</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>Only on the carousel</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Live GPS, down to the belt</td></tr>
               <tr role="row"><th scope="row" role="rowheader">Weight before the airport</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>Guesswork</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Built-in scale and alerts</td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Battery</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>None</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>37 Wh, removable</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Battery</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>None</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>37 Wh, slides out at check-in</td></tr>
               <tr role="row"><th scope="row" role="rowheader">Repairs</th><td role="cell" data-label="Regular"><svg class="icon icon-no" aria-hidden="true"><use href="#i-dash"/></svg>Send it away, wait weeks</td><td role="cell" data-label="ORBIT"><svg class="icon icon-yes" aria-hidden="true"><use href="#i-check"/></svg>Swap the part at home</td></tr>
-              <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-label="Regular">€150–350</td><td role="cell" data-label="ORBIT">From €499</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-label="Regular">€150–350</td><td role="cell" data-label="ORBIT">€599</td></tr>
             </tbody>
           </table>
         </div>
@@ -628,16 +642,16 @@
          ===================================================== -->
     <section class="section t-white section-shop" id="shop" aria-labelledby="shop-title">
       <div class="container">
-        <p class="breadcrumb reveal">Shop <span aria-hidden="true">/</span> Smart luggage <span aria-hidden="true">/</span> <span data-size-label>Cabin</span></p>
+        <p class="breadcrumb reveal">Shop <span aria-hidden="true">/</span> Smart luggage <span aria-hidden="true">/</span> <span data-size-label>Check-In</span></p>
 
         <div class="product">
           <div class="product-media reveal">
-            <div class="product-stage" data-stage data-color="silver" data-size="cabin">
-              <span class="stage-tag" data-stage-dims>55 × 40 × 20 cm</span>
-              <!-- El modelo cambia con la talla y se tiñe con el acabado elegido -->
-              <model-viewer class="mv mv--product" data-model="cabina" data-product-mv data-lazy
-                style="--poster: url('assets/models/poster-cabina.webp')" poster="assets/models/poster-cabina.webp"
-                alt="ORBIT Cabin in Silver, 3D view. Drag to rotate it."
+            <div class="product-stage" data-stage data-color="silver" data-size="checkin">
+              <span class="stage-tag" data-stage-dims>75 × 52 × 30 cm</span>
+              <!-- El modelo se tiñe con el acabado elegido -->
+              <model-viewer class="mv mv--product" data-model="facturar" data-product-mv data-lazy
+                style="--poster: url('assets/models/poster-facturar.webp')" poster="assets/models/poster-facturar.webp"
+                alt="ORBIT Check-In in Silver, 3D view. Drag to rotate it."
                 camera-orbit="32deg 80deg auto" min-camera-orbit="auto 55deg auto" max-camera-orbit="auto 100deg auto"
                 field-of-view="24deg" camera-controls environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".9" interaction-prompt="none" disable-zoom disable-pan interpolation-decay="100"
                 ar ar-modes="webxr scene-viewer quick-look" loading="lazy">
@@ -648,16 +662,19 @@
             </div>
           </div>
 
-          <!-- PERSONALIZA: precios, colores, tamaños y accesorios.
-               El JS lee los data-* de estos inputs: cambia los precios SOLO aquí. -->
+          <!-- PERSONALIZA: precio, colores y accesorios.
+               El JS lee los data-* de estos inputs: cambia los precios SOLO aquí
+               (el precio de la maleta está en el input oculto name="size"). -->
           <form class="product-form reveal" style="--d:.1s" data-product-form novalidate>
             <div class="product-intro">
-              <p class="eyebrow">ORBIT · Smart luggage</p>
-              <h2 class="product-title" id="shop-title"><span data-size-label>Cabin</span></h2>
-              <p class="product-price"><span data-unit-price>€499</span></p>
-              <p class="product-split">or 3 interest-free payments of <span data-split>€166.33</span></p>
-              <p class="product-desc">Brushed aluminium shell, follow-me mode, live GPS, a built-in scale with display, an e-ink luggage tag and a removable 37 Wh battery. VAT included.</p>
+              <p class="eyebrow">ORBIT · Smart check-in luggage</p>
+              <h2 class="product-title" id="shop-title"><span data-size-label>Check-In</span></h2>
+              <p class="product-price"><span data-unit-price>€599</span></p>
+              <p class="product-split">or 3 interest-free payments of <span data-split>€199.67</span></p>
+              <p class="product-dims">75 × 52 × 30 cm <span aria-hidden="true">·</span> 95 L <span aria-hidden="true">·</span> 5.9 kg <span aria-hidden="true">·</span> one size, made for the hold</p>
+              <p class="product-desc">A check-in suitcase in brushed aluminium, with follow-me mode, live tracking down to the baggage belt, a built-in scale with display, an e-ink luggage tag and a removable 37 Wh battery. VAT included.</p>
             </div>
+            <input type="hidden" name="size" value="checkin" data-label="Check-In" data-dims="75 × 52 × 30 cm" data-model="facturar" data-price="599">
 
             <fieldset class="opt">
               <legend class="opt-legend">Finish: <span data-color-label>Silver</span></legend>
@@ -666,24 +683,6 @@
                 <label class="swatch"><input type="radio" name="color" value="silver" data-label="Silver" data-swatch="#C9CCD1" data-tint="" checked><span class="swatch-chip" style="--c:linear-gradient(135deg,#EDEFF2,#B7BBC2)"></span><span class="sr-only">Silver</span></label>
                 <label class="swatch"><input type="radio" name="color" value="graphite" data-label="Graphite" data-swatch="#34353A" data-tint="0.07 0.07 0.08"><span class="swatch-chip" style="--c:linear-gradient(135deg,#4A4C52,#1E1F22)"></span><span class="sr-only">Graphite</span></label>
                 <label class="swatch"><input type="radio" name="color" value="champagne" data-label="Champagne" data-swatch="#CDB89B" data-tint="0.82 0.7 0.55"><span class="swatch-chip" style="--c:linear-gradient(135deg,#E8DAC4,#B79E7C)"></span><span class="sr-only">Champagne</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="opt">
-              <legend class="opt-legend">Size</legend>
-              <div class="choices">
-                <label class="choice">
-                  <input type="radio" name="size" value="cabin" data-label="Cabin" data-dims="55 × 40 × 20 cm" data-model="cabina" data-price="499" checked>
-                  <span class="choice-mark" aria-hidden="true"></span>
-                  <span class="choice-body"><span class="choice-title">Cabin</span><span class="choice-meta">55 × 40 × 20 cm · 36 L · 4.4 kg</span></span>
-                  <span class="choice-price">€499</span>
-                </label>
-                <label class="choice">
-                  <input type="radio" name="size" value="checkin" data-label="Check-In" data-dims="75 × 52 × 30 cm" data-model="facturar" data-price="599">
-                  <span class="choice-mark" aria-hidden="true"></span>
-                  <span class="choice-body"><span class="choice-title">Check-In</span><span class="choice-meta">75 × 52 × 30 cm · 95 L · 5.9 kg</span></span>
-                  <span class="choice-price">€599</span>
-                </label>
               </div>
             </fieldset>
 
@@ -703,9 +702,9 @@
                   <span class="choice-price">+€59</span>
                 </label>
                 <label class="choice">
-                  <input type="checkbox" name="addon" value="cover" data-name="Protective cover" data-meta="Stretch fabric, machine washable" data-icon="i-shield" data-price="29">
+                  <input type="checkbox" name="addon" value="cover" data-name="Protective cover" data-meta="Keeps the aluminium safe on the baggage belt" data-icon="i-shield" data-price="29">
                   <span class="choice-mark" aria-hidden="true"></span>
-                  <span class="choice-body"><span class="choice-title">Protective cover</span><span class="choice-meta">Stretch fabric, machine washable</span></span>
+                  <span class="choice-body"><span class="choice-title">Protective cover</span><span class="choice-meta">Keeps the aluminium safe on the baggage belt</span></span>
                   <span class="choice-price">+€29</span>
                 </label>
               </div>
@@ -718,7 +717,7 @@
                 <input class="qty-input" id="qty" name="qty" type="number" inputmode="numeric" min="1" max="9" value="1" data-qty>
                 <button type="button" class="qty-btn" data-qty-inc aria-label="Increase quantity"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
               </div>
-              <button class="btn btn-primary buy-add" type="submit">Add to bag · <span data-form-total>€499</span></button>
+              <button class="btn btn-primary buy-add" type="submit">Add to bag · <span data-form-total>€599</span></button>
             </div>
             <button class="btn btn-ghost btn-block" type="button" data-buy-now>Buy now</button>
 
@@ -737,9 +736,13 @@
                 <h3><button class="acc-btn" type="button" id="pd-btn-1" aria-expanded="false" aria-controls="pd-panel-1"><span>Specifications</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
                 <div class="acc-panel" id="pd-panel-1" role="region" aria-labelledby="pd-btn-1"><div class="acc-panel-inner">
                   <dl class="spec-list">
+                    <div><dt>Size</dt><dd>75 × 52 × 30 cm · 157 cm linear</dd></div>
+                    <div><dt>Capacity</dt><dd>95 L, with flex dividers</dd></div>
+                    <div><dt>Weight</dt><dd>5.9 kg, motors and battery included</dd></div>
                     <div><dt>Shell</dt><dd>Brushed aluminium, reinforced corners</dd></div>
                     <div><dt>Luggage tag</dt><dd>E-ink, updated from the app</dd></div>
-                    <div><dt>Battery</dt><dd>37 Wh, removable</dd></div>
+                    <div><dt>Battery</dt><dd>37 Wh, removable for check-in</dd></div>
+                    <div><dt>In the hold</dt><dd>Tracker cell keeps location on</dd></div>
                     <div><dt>Connectivity</dt><dd>GPS · LTE-M · Bluetooth · UWB</dd></div>
                     <div><dt>Follow-me</dt><dd>Up to 6 km/h · 6 sensors</dd></div>
                     <div><dt>Electronics</dt><dd>Sealed, IPX4</dd></div>
@@ -757,7 +760,7 @@
               <div class="acc-item">
                 <h3><button class="acc-btn" type="button" id="pd-btn-3" aria-expanded="false" aria-controls="pd-panel-3"><span>In the box</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
                 <div class="acc-panel" id="pd-panel-3" role="region" aria-labelledby="pd-btn-3"><div class="acc-panel-inner">
-                  <p>ORBIT suitcase with flex dividers, 37 Wh battery, USB-C cable, backup key and dust bag. Two years of global connectivity included in the app.</p>
+                  <p>ORBIT Check-In with flex dividers, 37 Wh battery, USB-C cable, backup key and dust bag. Two years of global connectivity included in the app.</p>
                 </div></div>
               </div>
             </div>
@@ -782,7 +785,7 @@
         <!-- PERSONALIZA: frases de tus entrevistas o pruebas con usuarios -->
         <div class="voices">
           <figure class="voice reveal">
-            <blockquote><p>“Coffee in one hand, phone in the other, and the suitcase just comes along. I didn't know I needed this.”</p></blockquote>
+            <blockquote><p>“Two weeks of clothes, coffee in one hand, phone in the other, and the suitcase just comes along. I didn't know I needed this.”</p></blockquote>
             <figcaption><strong>Aiko T., 29</strong> UX designer · beta user</figcaption>
           </figure>
           <figure class="voice reveal" style="--d:.1s">
@@ -811,15 +814,21 @@
 
         <div class="acc reveal">
           <div class="acc-item">
+            <h3><button class="acc-btn" type="button" id="faq-btn-0" aria-expanded="false" aria-controls="faq-panel-0"><span>Why is ORBIT only made as a check-in suitcase?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <div class="acc-panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0"><div class="acc-panel-inner">
+              <p>Because that's where smart luggage makes sense. Motors, sensors and a battery add weight, and cabin allowances are often just 7–10 kg. In the hold, ORBIT's 5.9 kg sits inside a 23 kg allowance like any aluminium check-in case, and follow-me mode means you never pull it. One size also keeps spare parts and repairs simple.</p>
+            </div></div>
+          </div>
+          <div class="acc-item">
             <h3><button class="acc-btn" type="button" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1"><span>How does follow-me mode work, and where can I use it?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
             <div class="acc-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1"><div class="acc-panel-inner">
               <p>Ultra-wideband sensors pair with your phone so ORBIT can follow you at walking pace on flat floors: terminals, stations, hotel lobbies. It keeps the distance you choose in the app, steers around obstacles and stops on its own before stairs and escalators, or if you get more than two metres ahead.</p>
             </div></div>
           </div>
           <div class="acc-item">
-            <h3><button class="acc-btn" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"><span>Can I take it on board, with the battery?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+            <h3><button class="acc-btn" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2"><span>Can I check it in with the battery inside?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
             <div class="acc-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2"><div class="acc-panel-inner">
-              <p>Yes. The Cabin size (55 × 40 × 20 cm) fits the limits of most European airlines, and the 37 Wh battery is well under the 100 Wh limit for lithium batteries. If a bag has to go in the hold, the battery slides out in one click so you can keep it with you.</p>
+              <p>No, and you don't need to. Airlines ask for smart-luggage batteries to come out before a bag goes in the hold, so ORBIT's 37 Wh battery slides out in one click and travels with you in the cabin, well under the 100 Wh limit for lithium batteries. A small tracker cell keeps the suitcase on the map until it reaches the belt. At 75 × 52 × 30 cm (157 cm linear) it also fits the usual 158 cm limit for checked bags.</p>
             </div></div>
           </div>
           <div class="acc-item">
@@ -864,13 +873,13 @@
     <div class="container">
       <div class="footer-cta">
         <p class="footer-big">Walk lighter. <em>It follows.</em></p>
-        <a class="btn btn-light" href="#shop">Shop ORBIT · from €499</a>
+        <a class="btn btn-light" href="#shop">Shop ORBIT · €599</a>
       </div>
 
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="wordmark wordmark--footer" href="#top" aria-label="ORBIT, back to top">ORBIT</a>
-          <p>Smart luggage that follows you, knows where it is and is built to be repaired.</p>
+          <p>The smart check-in suitcase that follows you, knows where it is and is built to be repaired.</p>
         </div>
         <nav class="footer-col" aria-label="Explore">
           <p class="footer-title">Explore</p>
@@ -878,7 +887,7 @@
             <li><a href="#explore">Explore in 3D</a></li>
             <li><a href="#follow">Follow-me</a></li>
             <li><a href="#app">The app</a></li>
-            <li><a href="#sizes">Sizes</a></li>
+            <li><a href="#checkin">Check-in</a></li>
             <li><a href="#shop">Shop</a></li>
           </ul>
         </nav>
@@ -917,7 +926,7 @@
        12. BARRA DE COMPRA FIJA (solo móvil)
        ===================================================== -->
   <div class="buybar" data-buybar aria-hidden="true" inert>
-    <div class="buybar-info"><strong>ORBIT</strong><span>From €499 · Free EU shipping</span></div>
+    <div class="buybar-info"><strong>ORBIT</strong><span>€599 · Free EU shipping</span></div>
     <a class="btn btn-primary btn-sm" href="#shop">Shop</a>
   </div>
 

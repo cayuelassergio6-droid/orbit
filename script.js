@@ -147,11 +147,9 @@
   // la copia en base64 (assets/models/*.glb.js) y se convierte en un Blob.
   // PERSONALIZA: rutas de los modelos y sus imágenes fijas
   var MODELS = {
-    cabina: 'assets/models/maleta_smart_cabina.glb',
     facturar: 'assets/models/maleta_smart_facturar.glb'
   };
   var POSTERS = {
-    cabina: 'assets/models/poster-cabina.webp',
     facturar: 'assets/models/poster-facturar.webp'
   };
   // También se usa la copia en base64 donde el hosting no sirve archivos .glb
@@ -462,39 +460,6 @@
     if (reset) reset.addEventListener('click', goHome);
   }
 
-  /* ---------- 7c. DOS TAMAÑOS: giran a la vez ---------- */
-  function initSizes() {
-    var box = $('[data-sizes]');
-    if (box) {
-      var mvs = $$('model-viewer[data-sync]', box);
-      var syncing = false;
-      // Las dos cámaras usan la misma distancia (2,8 m): así se mantiene la escala real
-      mvs.forEach(function (mv) {
-        mv.addEventListener('camera-change', function (e) {
-          if (syncing || !e.detail || e.detail.source !== 'user-interaction' || typeof mv.getCameraOrbit !== 'function') return;
-          var o = mv.getCameraOrbit();
-          syncing = true;
-          mvs.forEach(function (other) {
-            if (other === mv) return;
-            other.setAttribute('camera-orbit', o.theta + 'rad ' + o.phi + 'rad ' + o.radius + 'm');
-            if (typeof other.jumpCameraToGoal === 'function') other.jumpCameraToGoal();
-          });
-          syncing = false;
-        });
-      });
-    }
-    // "Choose Cabin / Check-In" deja elegida esa talla en la tienda
-    $$('[data-pick-size]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        var input = $('[data-product-form] input[name="size"][value="' + a.getAttribute('data-pick-size') + '"]');
-        if (input && !input.checked) {
-          input.checked = true;
-          input.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-      });
-    });
-  }
-
   /* ---------- 8. ACORDEONES (FAQ y detalles del producto) ---------- */
   function initAccordions() {
     $$('.acc-item').forEach(function (item) {
@@ -735,7 +700,8 @@
 
     function getQty() { var v = parseInt(qty.value, 10); return clamp(isNaN(v) ? 1 : v, 1, 9); }
     function state() {
-      var size = form.querySelector('input[name="size"]:checked');
+      // Una sola talla (facturar): va en un input oculto del formulario
+      var size = form.querySelector('input[name="size"]:checked') || form.querySelector('input[name="size"]');
       var color = form.querySelector('input[name="color"]:checked');
       return {
         size: size ? size.value : Object.keys(CAT.sizes)[0],
@@ -932,7 +898,6 @@
   safe(initFollowScene, 'follow scene');
   safe(initAppTabs, 'app tabs');
   safe(initExplore, 'explore');
-  safe(initSizes, 'sizes');
   safe(initAccordions, 'accordions');
   safe(readCatalog, 'catalog');
   safe(function () { Cart.init(); }, 'cart');

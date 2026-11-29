@@ -726,17 +726,33 @@ model-viewer:not(:defined) { background: var(--poster) center / contain no-repea
   .explore-item[aria-pressed="true"] .explore-text span { display: block; }
 }
 
-/* Dos tamaños a escala real */
-.sizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.size-stage { position: relative; height: clamp(300px, 62vh, 640px); background: var(--porcelain); }
-.size figcaption { display: grid; gap: .25rem; padding-top: 1.25rem; }
-.size-name { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
-.size-dims { font-size: .78rem; color: var(--mute); }
-.size-use { font-size: .9rem; color: var(--fg-2); }
-.size-price { margin-top: .35rem; font-size: 1.05rem; }
-.size .link-arrow { justify-self: start; margin-top: .9rem; }
-@media (max-width: 599.98px) { .size-stage { height: 340px; } }
-@media (min-width: 900px) { .sizes { gap: 2rem; } }
+/* Hecha para facturar: plano con medidas y el día del vuelo */
+.hold { display: grid; gap: 2.5rem; }
+.hold-drawing { margin: 0; padding: clamp(1rem, 4vw, 3rem); background: var(--surface); }
+.hold-drawing svg { width: 100%; height: auto; }
+.hold-drawing figcaption { display: grid; gap: .3rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.hold-dims { font-size: 1.05rem; }
+.hold-note { font-size: .85rem; color: var(--mute); }
+.d-body { fill: var(--white); stroke: var(--fg); stroke-width: 1.5; }
+.d-rib path { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.d-part { fill: var(--stone); stroke: var(--fg); stroke-width: 1.2; }
+.d-dark { fill: var(--ink); }
+.d-led { fill: var(--signal); }
+.d-seam { fill: none; stroke: var(--signal); stroke-width: 2.5; }
+.d-ext path { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+.d-dim path { fill: none; stroke: var(--fg); stroke-width: 1.2; }
+.d-dim text { font-family: var(--sans); font-size: 21px; font-weight: 400; letter-spacing: .02em; fill: var(--fg); }
+.d-label { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: .2em; fill: var(--mute); }
+@media (max-width: 599.98px) { .d-label { display: none; } }
+.hold-kicker { margin-bottom: 1rem; font-size: .64rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.hold-steps { border-bottom: 1px solid var(--line); }
+.hold-steps li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); padding: 1.35rem 0; border-top: 1px solid var(--line); }
+.hold-num { padding-top: .3rem; font-size: .66rem; font-weight: 500; letter-spacing: .16em; color: var(--accent); }
+.hold-steps strong { display: block; font-size: 1.15rem; font-weight: 400; }
+.hold-steps p { max-width: 34rem; margin-top: .35rem; font-size: .92rem; color: var(--mute); }
+@media (min-width: 960px) {
+  .hold { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+}
 
 /* ---------- 8. MODO SÍGUEME ---------- */
 .follow { padding-block: var(--section); }
@@ -1056,6 +1072,7 @@ model-viewer:not(:defined) { background: var(--poster) center / contain no-repea
 .product-title { margin-top: .5rem; font-size: clamp(2.4rem, 4.4vw, 3.5rem); }
 .product-price { margin-top: .5rem; font-size: 1.25rem; }
 .product-split { font-size: .82rem; color: var(--mute); }
+.product-dims { margin-top: .5rem; font-size: .85rem; color: var(--fg-2); }
 .product-desc { margin-top: .75rem; max-width: 32rem; font-size: .95rem; color: var(--mute); }
 
 .opt { min-width: 0; margin: 0; padding: 0; border: 0; }
