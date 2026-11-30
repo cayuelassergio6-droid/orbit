@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="ORBIT — The check-in suitcase that follows you">
   <meta property="og:description" content="A 95-litre check-in suitcase in brushed aluminium, with follow-me mode, live tracking to the baggage belt, a built-in scale and a removable 37 Wh battery.">
-  <meta property="og:image" content="assets/models/poster-facturar.webp">
+  <meta property="og:image" content="https://cayuelassergio6-droid.github.io/orbit/assets/renders/orbit-front.webp">
   <!-- PERSONALIZA: imagen para redes (1200×630, JPG/PNG) cuando la tengas -->
   <!-- <meta property="og:image" content="assets/og-cover.jpg"> -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261130">
+  <link rel="stylesheet" href="styles.css?v=20261130b">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="script.js?v=20261130" defer></script>
+  <script src="script.js?v=20261130b" defer></script>
   <!-- Visor 3D (Google model-viewer). Si no carga, se ve la imagen fija del producto -->
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
@@ -595,6 +595,23 @@
             </ol>
           </div>
         </div>
+
+        <!-- Batería fuera: renders del producto (assets/renders) -->
+        <div class="battery">
+          <div class="battery-copy reveal">
+            <p class="hold-kicker">Step 02 · Battery out</p>
+            <h3 class="battery-title">One click at the desk.</h3>
+            <p class="battery-text">Airlines want smart-luggage batteries out of the hold. ORBIT's 37 Wh battery slides out of the side, keeps its charge and flies with you in the cabin. Click it back in at the belt and the suitcase follows you out.</p>
+          </div>
+          <figure class="shot reveal" style="--d:.08s">
+            <div class="shot-media"><img src="assets/renders/orbit-battery-in.webp" width="840" height="1500" loading="lazy" decoding="async" alt="ORBIT Check-In in brushed aluminium with the battery in place and the e-ink tag on the front"></div>
+            <figcaption><span class="shot-kicker">Before</span>Battery in, tag showing your name and flight.</figcaption>
+          </figure>
+          <figure class="shot reveal" style="--d:.16s">
+            <div class="shot-media"><img src="assets/renders/orbit-battery-out.webp" width="840" height="1500" loading="lazy" decoding="async" alt="ORBIT Check-In with its black 37 Wh battery slid out of the side"></div>
+            <figcaption><span class="shot-kicker">At the desk</span>Battery out, ready to drop the case.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -733,7 +750,14 @@
                 <button class="ar-btn" slot="ar-button" type="button">View in your space</button>
                 <div class="mv-progress" slot="progress-bar"><span></span></div>
               </model-viewer>
-              <span class="stage-hint" aria-hidden="true">Drag to rotate</span>
+              <img class="stage-photo" data-stage-photo alt="" hidden>
+              <span class="stage-hint" aria-hidden="true" data-stage-hint>Drag to rotate</span>
+            </div>
+            <!-- PERSONALIZA: fotos de la galería (data-view = ruta de la imagen) -->
+            <div class="gallery" role="group" aria-label="Product views">
+              <button class="gallery-thumb" type="button" data-view="3d" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg><span>3D</span></button>
+              <button class="gallery-thumb" type="button" data-view="assets/renders/orbit-front.webp" data-alt="ORBIT Check-In in Silver, seen from the front with the handle up" aria-pressed="false"><img src="assets/renders/orbit-front.webp" width="1200" height="1500" alt="" loading="lazy" decoding="async"><span class="sr-only">Photo: front view</span></button>
+              <button class="gallery-thumb" type="button" data-view="assets/renders/orbit-battery-out.webp" data-alt="ORBIT Check-In in Silver with its 37 Wh battery slid out" aria-pressed="false"><img src="assets/renders/orbit-battery-out.webp" width="840" height="1500" alt="" loading="lazy" decoding="async"><span class="sr-only">Photo: battery out</span></button>
             </div>
           </div>
 

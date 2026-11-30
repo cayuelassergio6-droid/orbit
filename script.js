@@ -550,6 +550,31 @@
     if (reset) reset.addEventListener('click', goHome);
   }
 
+  /* ---------- 7c. GALERÍA DE LA TIENDA: 3D o fotos ---------- */
+  function initGallery() {
+    var stage = $('[data-stage]');
+    var photo = stage && $('[data-stage-photo]', stage);
+    if (!photo) return;
+    var hint = $('[data-stage-hint]', stage);
+    var thumbs = $$('[data-view]');
+    function show(view, alt) {
+      var is3d = view === '3d';
+      thumbs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.getAttribute('data-view') === view)); });
+      if (!is3d) { photo.src = view; photo.alt = alt || ''; }
+      photo.hidden = is3d;
+      stage.classList.toggle('is-photo', !is3d);
+      if (hint) hint.textContent = is3d ? 'Drag to rotate' : 'Render · Silver finish';
+    }
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-view'), t.getAttribute('data-alt')); });
+    });
+    // Las fotos son del acabado Silver: si eliges otro acabado se vuelve al 3D, que sí se tiñe
+    var form = $('[data-product-form]');
+    if (form) form.addEventListener('change', function (e) {
+      if (e.target.name === 'color' && e.target.value !== 'silver') show('3d');
+    });
+  }
+
   /* ---------- 8. ACORDEONES (FAQ y detalles del producto) ---------- */
   function initAccordions() {
     $$('.acc-item').forEach(function (item) {
@@ -986,6 +1011,7 @@
   safe(initViewers, '3d viewers');
   safe(initHeroFollow, 'hero follow');
   safe(initFollowScene, 'follow scene');
+  safe(initGallery, 'gallery');
   safe(initAppTabs, 'app tabs');
   safe(initExplore, 'explore');
   safe(initAccordions, 'accordions');
