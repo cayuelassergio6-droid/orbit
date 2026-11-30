@@ -258,8 +258,9 @@
   }
 
   /* ---------- 6. ESCENA DEL MODO SÍGUEME (guiada por el scroll) ---------- */
-  // Al bajar, "tú" (punto naranja) caminas por la terminal y ORBIT te sigue
-  // a 1,5 m por el mismo camino; esquiva el café y se para antes de la escalera.
+  // Al bajar, "tú" (punto rosa) sales de la cinta 7 y ORBIT te sigue a 1,5 m por
+  // el mismo camino: sus sensores marcan a la gente que esquiva, deja un rastro
+  // y se para antes de la escalera mecánica. 40 unidades del plano = 1 metro.
   function initFollowScene() {
     var track = $('[data-follow]');
     if (!track) return;
@@ -267,52 +268,140 @@
     var path = svg && svg.querySelector('#fp');
     if (!path || typeof path.getTotalLength !== 'function') return;
 
+    var NS = 'http://www.w3.org/2000/svg';
     var trav = svg.querySelector('#ft');
     var suit = svg.querySelector('#fs');
-    var label = svg.querySelector('#fs-label');
+    var trail = svg.querySelector('#ftrail');
     var line = svg.querySelector('#fl');
-    var dist = svg.querySelector('#fd');
-    var alertBox = svg.querySelector('#fa');
+    var distPill = svg.querySelector('#fd');
+    var distText = distPill.querySelector('text');
+    var youPill = svg.querySelector('#ftl');
+    var orbitPill = svg.querySelector('#fsl');
+    var stopLine = svg.querySelector('#fstop');
+    var raysBox = svg.querySelector('#frays');
     var steps = $$('[data-step]', track);
-    var hud = { mode: $('[data-hud="mode"]', track), dist: $('[data-hud="dist"]', track), speed: $('[data-hud="speed"]', track) };
+    var bar = $('[data-follow-progress]', track);
+    var toast = $('[data-follow-toast]', track);
+    var toastText = $('[data-follow-toast-text]', track);
+    var hud = {
+      mode: $('[data-hud="mode"]', track), dist: $('[data-hud="dist"]', track),
+      speed: $('[data-hud="speed"]', track), obst: $('[data-hud="obst"]', track),
+      dot: $('[data-hud-dot]', track), meter: $('[data-hud-meter]', track)
+    };
     var MODES = ['Pairing', 'Following', 'Avoiding', 'Stopped'];
+    var DOTS = ['is-pair', 'is-follow', 'is-avoid', 'is-stop'];
+    var SPEED = ['0.0 km/h', '4.8 km/h', '3.2 km/h', '0.0 km/h'];
+    // PERSONALIZA: avisos que aparecen en cada paso (vacío = sin aviso)
+    var TOASTS = [
+      'Paired with your phone. Following you at 1.5 m.',
+      '',
+      'People ahead. Slowing down and steering around them.',
+      'Escalator ahead. ORBIT stopped and locked itself. Come back for it.'
+    ];
 
+    var M = 40;             // 1 metro
+    var GAP = 60;           // 1,5 m detrás de ti
     var L = path.getTotalLength();
-    var GAP = 60;          // 1,5 m (40 unidades = 1 m)
-    var STOP = L - 125;    // justo antes de la escalera
-    var lastStep = -1;
-
     function pt(s) { return path.getPointAtLength(clamp(s, 0, L)); }
+    function f(n) { return n.toFixed(1); }
 
+    // Puntos clave medidos sobre el propio camino
+    var AVOID = L, STOP = L;
+    for (var s = 0; s <= L; s += 2) {
+      var q = pt(s);
+      if (AVOID === L && q.x > 205) AVOID = s;          // llega a la zona con gente
+      if (q.x >= 484 && q.y > 370) { STOP = s; break; } // justo antes de la línea de parada
+    }
+    var END = L - GAP - STOP;                            // lo que andas tú después de que pare
+
+    // Obstáculos que pueden ver los sensores
+    var obst = $$('.f-obst', svg).map(function (el) {
+      var isRect = el.tagName.toLowerCase() === 'rect';
+      var x = isRect ? +el.getAttribute('x') + el.getAttribute('width') / 2 : +el.getAttribute('cx');
+      var y = isRect ? +el.getAttribute('y') + el.getAttribute('height') / 2 : +el.getAttribute('cy');
+      var ray = document.createElementNS(NS, 'line');
+      ray.style.display = 'none';
+      raysBox.appendChild(ray);
+      return { el: el, x: x, y: y, ray: ray };
+    });
+
+    // En pantallas estrechas las etiquetas se agrandan para que se puedan leer
+    var k = 1;
+    function measure() { k = clamp(560 / (svg.getBoundingClientRect().width || 640), 1, 1.8); }
+    function place(g, x, y) {
+      var mx = 34 * k, my = 12 * k;
+      g.setAttribute('transform', 'translate(' + f(clamp(x, mx, 640 - mx)) + ' ' + f(clamp(y, my + 10, 448 - my)) + ') scale(' + k.toFixed(2) + ')');
+    }
+
+    var lastStep = -1;
     function render(p) {
-      var sT = p < 0.12 ? GAP : GAP + ((p - 0.12) / 0.88) * (L - GAP);
-      var stopped = sT - GAP > STOP;
+      var sT = p < 0.12 ? GAP : GAP + Math.min((p - 0.12) / 0.8, 1) * (L - GAP);
+      var stopped = sT - GAP >= STOP;
       var sS = Math.min(sT - GAP, STOP);
       var a = pt(sT), b = pt(sS), b2 = pt(sS + 2);
-      var ang = Math.atan2(b2.y - b.y, b2.x - b.x) * 180 / Math.PI;
+      var ang = Math.atan2(b2.y - b.y, b2.x - b.x);
+      var step = p < 0.12 ? 0 : stopped ? 3 : sS >= AVOID ? 2 : 1;
 
-      trav.setAttribute('transform', 'translate(' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ')');
-      suit.setAttribute('transform', 'translate(' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
-      // Cerca de la escalera, la etiqueta pasa a la izquierda para no taparla
-      label.setAttribute('x', (stopped ? b.x - 34 : b.x).toFixed(1));
-      label.setAttribute('y', (stopped ? b.y + 4 : b.y + 40).toFixed(1));
-      label.setAttribute('text-anchor', stopped ? 'end' : 'middle');
-      line.setAttribute('x1', b.x.toFixed(1)); line.setAttribute('y1', b.y.toFixed(1));
-      line.setAttribute('x2', a.x.toFixed(1)); line.setAttribute('y2', a.y.toFixed(1));
-      var meters = Math.hypot(a.x - b.x, a.y - b.y) / 40;
-      dist.textContent = meters.toFixed(1) + ' m';
-      dist.setAttribute('x', ((a.x + b.x) / 2 + (stopped ? 34 : 14)).toFixed(1));
-      dist.setAttribute('y', ((a.y + b.y) / 2 - (stopped ? 0 : 10)).toFixed(1));
+      trav.setAttribute('transform', 'translate(' + f(a.x) + ' ' + f(a.y) + ')');
+      suit.setAttribute('transform', 'translate(' + f(b.x) + ' ' + f(b.y) + ') rotate(' + f(ang * 180 / Math.PI) + ')');
+      trail.style.strokeDasharray = f(sS) + ' ' + f(L + 20);
+      line.setAttribute('x1', f(b.x)); line.setAttribute('y1', f(b.y));
+      line.setAttribute('x2', f(a.x)); line.setAttribute('y2', f(a.y));
 
-      var step = p < 0.12 ? 0 : stopped ? 3 : (a.x > 235 && a.x < 470 ? 2 : 1);
-      alertBox.classList.toggle('is-on', step === 3);
+      // Distancia: la etiqueta va junto al enlace (sobre él si están lejos)
+      var dx = a.x - b.x, dy = a.y - b.y, len = Math.hypot(dx, dy) || 1;
+      var meters = len / M, far = meters > 2;
+      var nx = -dy / len, ny = dx / len;
+      if (ny > 0) { nx = -nx; ny = -ny; }
+      var off = len > 90 ? 0 : 22 * k;
+      place(distPill, (a.x + b.x) / 2 + nx * off, (a.y + b.y) / 2 + ny * off);
+      distText.textContent = f(meters) + ' m';
+      distPill.classList.toggle('is-far', far);
+      // "YOU" va por delante de ti y "ORBIT" por detrás de la maleta, para no tapar la distancia
+      var ux = dx / len, uy = dy / len;
+      if (a.x > 560) place(youPill, a.x, a.y - 22 - 10 * k); else place(youPill, a.x + ux * (14 + 22 * k), a.y + uy * (14 + 22 * k));
+      place(orbitPill, b.x - ux * (16 + 30 * k), b.y - uy * (16 + 30 * k));
+
+      // Sensores: ven hasta 2,25 m por delante y 1,4 m a los lados
+      var seen = 0;
+      obst.forEach(function (o) {
+        var ox = o.x - b.x, oy = o.y - b.y, d = Math.hypot(ox, oy);
+        var diff = Math.abs(Math.atan2(Math.sin(Math.atan2(oy, ox) - ang), Math.cos(Math.atan2(oy, ox) - ang)));
+        var on = step === 2 && ((d < 90 && diff < 1.2) || d < 56);
+        o.el.classList.toggle('is-seen', on);
+        o.ray.style.display = on ? '' : 'none';
+        if (on) {
+          seen++;
+          o.ray.setAttribute('x1', f(b.x + ox / d * 16)); o.ray.setAttribute('y1', f(b.y + oy / d * 16));
+          o.ray.setAttribute('x2', f(o.x)); o.ray.setAttribute('y2', f(o.y));
+        }
+      });
+
+      // Avance de cada paso de la lista
+      var local = [p / 0.12, sS / AVOID, (sS - AVOID) / (STOP - AVOID), END > 0 ? (sT - GAP - STOP) / END : 1][step];
+      steps.forEach(function (el, i) {
+        el.style.setProperty('--sp', i < step ? 1 : i === step ? clamp(local, 0, 1).toFixed(3) : 0);
+        el.classList.toggle('is-done', i < step);
+      });
+      if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+
       if (step !== lastStep) {
         steps.forEach(function (el, i) { el.classList.toggle('is-active', i === step); });
+        suit.classList.toggle('is-avoiding', step === 2);
+        suit.classList.toggle('is-stopped', step === 3);
+        stopLine.classList.toggle('is-on', step === 3);
         if (hud.mode) hud.mode.textContent = MODES[step];
+        if (hud.speed) hud.speed.textContent = SPEED[step];
+        if (hud.dot) { DOTS.forEach(function (c) { hud.dot.classList.remove(c); }); hud.dot.classList.add(DOTS[step]); }
+        if (toast) {
+          if (TOASTS[step]) { toastText.textContent = TOASTS[step]; toast.classList.toggle('is-bottom', step === 0); }
+          toast.classList.toggle('is-on', !!TOASTS[step]);
+        }
         lastStep = step;
       }
-      if (hud.dist) hud.dist.textContent = meters.toFixed(1) + ' m';
-      if (hud.speed) hud.speed.textContent = (step === 0 || step === 3) ? '0.0 km/h' : '4.8 km/h';
+      if (hud.dist) hud.dist.textContent = f(meters) + ' m';
+      if (hud.meter) { hud.meter.style.setProperty('--m', Math.min(meters / 2.5, 1).toFixed(3)); hud.meter.parentNode.classList.toggle('is-far', far); }
+      if (hud.obst) hud.obst.textContent = seen ? seen + ' detected' : 'None';
     }
 
     function progress() {
@@ -321,15 +410,16 @@
       return total > 0 ? clamp(-r.top / total, 0, 1) : 0.5;
     }
 
-    // Sin movimiento: una sola imagen fija con ORBIT siguiéndote
-    if (reduced()) { render(0.45); return; }
+    // Sin movimiento: una sola imagen fija con ORBIT esquivando a la gente
+    measure();
+    if (reduced()) { render(0.5); window.addEventListener('resize', function () { measure(); render(0.5); }); return; }
 
     var ticking = false;
     function onScroll() {
       if (!ticking) { ticking = true; requestAnimationFrame(function () { render(progress()); ticking = false; }); }
     }
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', function () { measure(); onScroll(); });
     render(progress());
   }
 

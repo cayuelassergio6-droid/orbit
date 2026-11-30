@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261128">
+  <link rel="stylesheet" href="styles.css?v=20261130">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="script.js?v=20261128" defer></script>
+  <script src="script.js?v=20261130" defer></script>
   <!-- Visor 3D (Google model-viewer). Si no carga, se ve la imagen fija del producto -->
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
@@ -239,7 +239,7 @@
         <header class="section-head">
           <p class="eyebrow reveal"><span class="live-dot" aria-hidden="true"></span>Follow-me mode</p>
           <h2 id="follow-title" class="follow-title reveal" style="--d:.06s">It follows <em>you</em>.</h2>
-          <p class="lead reveal" style="--d:.12s">Ultra-wideband sensors lock onto your phone, so a fully packed check-in case rolls behind you at walking pace, from the car park to the desk and from the belt to the taxi. It keeps its distance, steers around people and stops before stairs. Scroll to walk through the terminal.</p>
+          <p class="lead reveal" style="--d:.12s">Ultra-wideband sensors lock onto your phone, so a fully packed check-in case rolls behind you at walking pace, from the car park to the desk and from the belt to the taxi. It keeps its distance, steers around people and stops before stairs. Scroll to walk it out of the arrivals hall.</p>
         </header>
       </div>
 
@@ -249,15 +249,15 @@
             <ol class="follow-steps" role="list">
               <li class="follow-step is-active" data-step>
                 <span class="follow-step-num">01</span>
-                <div><strong>Pair</strong><span>Tap Follow in the app. ORBIT locks onto your phone in under a second.</span></div>
+                <div><strong>Pair</strong><span>Tap Follow in the app at the belt. ORBIT locks onto your phone in under a second.</span></div>
               </li>
               <li class="follow-step" data-step>
                 <span class="follow-step-num">02</span>
-                <div><strong>Follow</strong><span>It keeps 1.5 m behind you at up to 6 km/h, on any flat floor.</span></div>
+                <div><strong>Follow</strong><span>It keeps 1.5 m behind you at up to 6 km/h: a full 23 kg case you never have to pull.</span></div>
               </li>
               <li class="follow-step" data-step>
                 <span class="follow-step-num">03</span>
-                <div><strong>Avoid</strong><span>Six sensors steer it around people, bags and café tables.</span></div>
+                <div><strong>Avoid</strong><span>Six sensors slow it down and steer it around people, trolleys and café tables.</span></div>
               </li>
               <li class="follow-step" data-step>
                 <span class="follow-step-num">04</span>
@@ -265,53 +265,128 @@
               </li>
             </ol>
 
+            <!-- Pantalla de seguimiento: plano de la sala de llegadas (1 cuadro = 1 m) -->
             <div class="follow-stage">
-              <svg class="follow-map" viewBox="0 0 640 520" aria-hidden="true" focusable="false">
-                <defs>
-                  <pattern id="f-tiles" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
-                  <pattern id="f-stairs" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6h12" stroke="#fff" stroke-opacity=".22" stroke-width="2"/></pattern>
-                </defs>
-                <rect width="640" height="520" fill="url(#f-tiles)"/>
-                <g class="f-zone">
-                  <rect x="30" y="40" width="170" height="96" rx="10"/>
-                  <rect x="250" y="190" width="140" height="92" rx="10"/>
-                  <rect x="440" y="50" width="170" height="120" rx="10"/>
-                </g>
-                <g class="f-zone-label">
-                  <text x="48" y="66">CHECK-IN</text>
-                  <text x="268" y="216">CAFÉ</text>
-                  <text x="458" y="76">DUTY FREE</text>
-                </g>
-                <rect x="520" y="392" width="90" height="100" rx="8" fill="url(#f-stairs)" stroke="#fff" stroke-opacity=".2"/>
-                <text class="f-zone-label-t" x="530" y="512">ESCALATOR</text>
-                <g class="f-people">
-                  <circle cx="300" cy="392" r="7"/><circle cx="322" cy="404" r="7"/><circle cx="346" cy="388" r="7"/><circle cx="368" cy="410" r="7"/><circle cx="214" cy="232" r="7"/>
-                </g>
-                <path class="f-path" id="fp" d="M60 440C140 440 180 330 250 328C320 326 360 332 420 318C490 302 560 300 565 360L565 490"/>
-                <line class="f-tether" id="fl" x1="118" y1="436" x2="170" y2="400"/>
-                <text class="f-dist" id="fd" x="150" y="400">1.5 m</text>
-                <g class="f-suitcase" id="fs" transform="translate(118 436)">
-                  <circle class="f-uwb" r="26"/>
-                  <rect x="-17" y="-12" width="34" height="24" rx="6"/>
-                  <rect class="f-handle" x="11" y="-6" width="3" height="12" rx="1.5"/>
-                </g>
-                <text class="f-label" id="fs-label" x="118" y="474" text-anchor="middle">ORBIT</text>
-                <g class="f-traveller" id="ft" transform="translate(170 400)">
-                  <circle class="f-ring" r="20"/>
-                  <circle r="9"/>
-                  <text class="f-label f-label--you" y="-28" text-anchor="middle">YOU</text>
-                </g>
-                <g class="f-alert" id="fa">
-                  <rect x="326" y="330" width="138" height="44" rx="10"/>
-                  <text x="342" y="349">Escalator ahead</text>
-                  <text class="f-alert-sub" x="342" y="364">ORBIT stopped · locked</text>
-                </g>
-              </svg>
-              <dl class="follow-hud">
-                <div><dt>Mode</dt><dd data-hud="mode">Following</dd></div>
-                <div><dt>Distance</dt><dd data-hud="dist">1.5 m</dd></div>
-                <div><dt>Speed</dt><dd data-hud="speed">4.8 km/h</dd></div>
-              </dl>
+              <div class="follow-screen">
+                <div class="follow-bar">
+                  <span class="follow-live"><span class="live-dot" aria-hidden="true"></span>Live</span>
+                  <span class="follow-place">Arrivals hall · Terminal 1</span>
+                  <span class="follow-route">Belt 7 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Trains</span>
+                  <span class="follow-progress" aria-hidden="true"><i data-follow-progress></i></span>
+                </div>
+
+                <div class="follow-canvas">
+                  <svg class="follow-map" viewBox="0 0 640 460" aria-hidden="true" focusable="false">
+                    <defs>
+                      <pattern id="f-tiles" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".045"/></pattern>
+                      <pattern id="f-seats" x="40" y="312" width="18" height="26" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="13" height="11" rx="2.5" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/></pattern>
+                      <pattern id="f-steps" x="520" width="7" height="10" patternUnits="userSpaceOnUse"><path d="M1 0V10" stroke="#fff" stroke-opacity=".28"/></pattern>
+                      <radialGradient id="f-cone-w" gradientUnits="userSpaceOnUse" cx="14" cy="0" r="96">
+                        <stop offset="0" stop-color="#F4F3F0" stop-opacity=".3"/><stop offset="1" stop-color="#F4F3F0" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="f-cone-p" gradientUnits="userSpaceOnUse" cx="14" cy="0" r="96">
+                        <stop offset="0" stop-color="#E8A2AA" stop-opacity=".55"/><stop offset="1" stop-color="#E8A2AA" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+
+                    <!-- Suelo y paredes -->
+                    <rect width="640" height="460" fill="url(#f-tiles)"/>
+                    <path class="f-wall" d="M628 196V12H12V448H628V256"/>
+                    <path class="f-door" d="M628 196H618M628 256H618"/>
+                    <text class="f-zone-label" x="612" y="230" text-anchor="end">EXIT</text>
+
+                    <!-- Cintas de equipaje -->
+                    <g class="f-belt">
+                      <rect x="40" y="40" width="200" height="44" rx="22"/>
+                      <rect class="f-belt-run" x="52" y="51" width="176" height="22" rx="11"/>
+                      <rect x="40" y="108" width="200" height="44" rx="22"/>
+                      <rect class="f-belt-run" x="52" y="119" width="176" height="22" rx="11"/>
+                    </g>
+                    <g class="f-bags">
+                      <rect x="92" y="54" width="16" height="11" rx="3"/><rect x="170" y="59" width="13" height="9" rx="3"/>
+                      <rect x="128" y="122" width="16" height="11" rx="3"/><rect x="198" y="127" width="12" height="9" rx="3"/>
+                    </g>
+                    <text class="f-zone-label" x="252" y="66">BELT 6</text>
+                    <text class="f-zone-label f-zone-label--on" x="252" y="134">BELT 7</text>
+
+                    <!-- Café -->
+                    <g class="f-zone">
+                      <rect x="384" y="36" width="204" height="22" rx="4"/>
+                      <circle cx="408" cy="92" r="9"/><circle cx="448" cy="92" r="9"/><circle cx="488" cy="92" r="9"/><circle cx="528" cy="92" r="9"/><circle cx="568" cy="92" r="9"/>
+                      <circle cx="428" cy="130" r="9"/><circle cx="468" cy="130" r="9"/><circle cx="508" cy="130" r="9"/><circle cx="548" cy="130" r="9"/>
+                    </g>
+                    <text class="f-zone-label" x="396" y="51">CAFÉ</text>
+
+                    <!-- Zona de espera -->
+                    <rect x="40" y="312" width="180" height="104" fill="url(#f-seats)"/>
+                    <text class="f-zone-label" x="40" y="300">WAITING AREA</text>
+
+                    <!-- Escalera mecánica a los trenes -->
+                    <g class="f-escalator">
+                      <rect x="520" y="384" width="92" height="42" rx="4"/>
+                      <rect x="520" y="384" width="92" height="42" rx="4" fill="url(#f-steps)"/>
+                    </g>
+                    <text class="f-zone-label" x="612" y="443" text-anchor="end">ESCALATOR ↓ TRAINS</text>
+                    <path class="f-stopline" id="fstop" d="M506 378V432"/>
+
+                    <!-- Escala -->
+                    <g class="f-scale">
+                      <path d="M40 436H120M40 431V441M80 433V439M120 431V441"/>
+                      <text x="128" y="440">2 m</text>
+                    </g>
+
+                    <!-- Personas y obstáculos (los que detecta el sensor se marcan en rosa) -->
+                    <g class="f-people">
+                      <circle class="f-obst" cx="286" cy="252" r="7"/><circle class="f-obst" cx="305" cy="267" r="7"/>
+                      <circle class="f-obst" cx="321" cy="249" r="7"/><circle class="f-obst" cx="306" cy="236" r="7"/>
+                      <rect class="f-obst" x="414" y="342" width="22" height="15" rx="3"/>
+                      <circle class="f-obst" cx="182" cy="268" r="7"/><circle class="f-obst" cx="432" cy="212" r="7"/><circle class="f-obst" cx="566" cy="292" r="7"/>
+                    </g>
+
+                    <!-- Ruta: por delante (punteada) y ya recorrida por ORBIT (continua) -->
+                    <path class="f-path" id="fp" d="M110 190C170 190 205 210 235 242C262 272 290 312 336 312C384 312 410 290 446 308C482 326 440 405 488 405L604 405"/>
+                    <path class="f-trail" id="ftrail" d="M110 190C170 190 205 210 235 242C262 272 290 312 336 312C384 312 410 290 446 308C482 326 440 405 488 405L604 405"/>
+                    <g class="f-rays" id="frays"></g>
+
+                    <!-- Enlace UWB entre ORBIT y tu móvil -->
+                    <line class="f-tether" id="fl" x1="110" y1="190" x2="170" y2="190"/>
+
+                    <g class="f-suitcase" id="fs" transform="translate(110 190)">
+                      <path class="f-cone" d="M14 0L88-36A95 95 0 0 1 88 36Z"/>
+                      <circle class="f-uwb" r="24"/>
+                      <rect class="f-case" x="-15" y="-11" width="30" height="22" rx="5"/>
+                      <path class="f-case-ribs" d="M-8-6.5V6.5M-2.5-6.5V6.5M3-6.5V6.5M8.5-6.5V6.5"/>
+                      <rect class="f-case-handle" x="-19" y="-5" width="3" height="10" rx="1.5"/>
+                      <circle class="f-case-led" cx="12.5" r="1.7"/>
+                    </g>
+                    <g class="f-traveller" id="ft" transform="translate(170 190)">
+                      <circle class="f-ring" r="18"/>
+                      <circle class="f-you" r="7"/>
+                    </g>
+
+                    <!-- Etiquetas -->
+                    <g class="f-pill f-pill--dist" id="fd"><rect x="-24" y="-11" width="48" height="22" rx="11"/><text y="4" text-anchor="middle">1.5 m</text></g>
+                    <g class="f-pill f-pill--you" id="ftl"><rect x="-20" y="-10" width="40" height="20" rx="10"/><text y="3.5" text-anchor="middle">YOU</text></g>
+                    <g class="f-pill" id="fsl"><rect x="-27" y="-10" width="54" height="20" rx="10"/><text y="3.5" text-anchor="middle">ORBIT</text></g>
+                  </svg>
+
+                  <!-- Avisos que llegarían al móvil -->
+                  <div class="follow-toast" data-follow-toast aria-hidden="true">
+                    <span class="follow-toast-icon"></span>
+                    <div>
+                      <p class="follow-toast-top"><strong>ORBIT</strong><span>now</span></p>
+                      <p class="follow-toast-text" data-follow-toast-text></p>
+                    </div>
+                  </div>
+                </div>
+
+                <dl class="follow-hud">
+                  <div><dt>Mode</dt><dd><span class="hud-dot" data-hud-dot></span><span data-hud="mode">Pairing</span></dd></div>
+                  <div><dt>Distance</dt><dd><span data-hud="dist">1.5 m</span><span class="hud-meter" aria-hidden="true"><i data-hud-meter></i></span></dd></div>
+                  <div><dt>Speed</dt><dd data-hud="speed">0.0 km/h</dd></div>
+                  <div><dt>Obstacles</dt><dd data-hud="obst">None</dd></div>
+                </dl>
+              </div>
             </div>
           </div>
         </div>
