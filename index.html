@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261130b">
+  <link rel="stylesheet" href="styles.css?v=20261201b">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="script.js?v=20261130b" defer></script>
+  <script src="script.js?v=20261201b" defer></script>
   <!-- Visor 3D (Google model-viewer). Si no carga, se ve la imagen fija del producto -->
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 </head>
@@ -49,6 +49,7 @@
     <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5a5 5 0 0 0 5 5"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.01M11.8 16.5v-6M11.8 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/></symbol>
     <symbol id="i-xsocial" viewBox="0 0 24 24"><path d="M4.5 4h4.2L19.5 20h-4.2L4.5 4Z"/><path d="m19.5 4-6.4 7M10.9 13l-6.4 7"/></symbol>
+
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,10 +64,10 @@
        ===================================================== -->
   <header class="site-header">
     <div class="container header-inner">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span class="nav-toggle-lines" aria-hidden="true"></span>
-      </button>
-
+      <div class="header-left">
+        <button class="menu-btn" type="button" data-open-menu aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Open menu and spare parts shop">
+          <span class="menu-btn-lines" aria-hidden="true"></span>
+        </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul role="list">
           <li><a href="#explore">Explore</a></li>
@@ -76,6 +77,7 @@
           <li><a href="#shop">Shop</a></li>
         </ul>
       </nav>
+      </div>
 
       <a class="wordmark" href="#top" aria-label="ORBIT, back to top">ORBIT</a>
 
@@ -629,63 +631,31 @@
         <!-- PERSONALIZA: piezas de recambio y precios -->
         <div class="parts">
           <article class="part reveal">
-            <div class="part-media">
-              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
-                <rect x="58" y="34" width="84" height="30" rx="8" fill="#1A1B1E"/>
-                <rect x="94" y="22" width="12" height="14" rx="3" fill="#3A3B3F"/>
-                <rect x="62" y="60" width="34" height="62" rx="17" fill="#26272B"/><rect x="104" y="60" width="34" height="62" rx="17" fill="#26272B"/>
-                <rect x="72" y="60" width="14" height="62" rx="7" fill="#34363B"/><rect x="114" y="60" width="14" height="62" rx="7" fill="#34363B"/>
-                <circle cx="79" cy="91" r="4" fill="#9A9DA4"/><circle cx="121" cy="91" r="4" fill="#9A9DA4"/>
-                <circle cx="100" cy="46" r="3" fill="#E8A2AA"/>
-              </svg>
-            </div>
+            <div class="part-media"><img src="assets/parts/part-wheel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Black double spinner wheel module"></div>
             <h3>Wheel module</h3>
             <p>Silent double spinners on sealed bearings, made for baggage handling. One screw, two minutes.</p>
             <p class="part-meta">Spare part · €19</p>
           </article>
           <article class="part reveal" style="--d:.08s">
-            <div class="part-media">
-              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
-                <rect x="40" y="48" width="120" height="56" rx="10" fill="#1A1B1E"/>
-                <rect x="160" y="64" width="8" height="24" rx="3" fill="#3A3B3F"/>
-                <rect x="52" y="60" width="62" height="32" rx="5" fill="#26272B"/>
-                <rect x="56" y="64" width="46" height="24" rx="3" fill="#E8A2AA" opacity=".9"/>
-                <text x="128" y="81" fill="#F4F3F0" font-family="Inter Tight, sans-serif" font-size="11" font-weight="500" letter-spacing="1">37 Wh</text>
-              </svg>
-            </div>
+            <div class="part-media"><img src="assets/parts/part-battery.webp" width="720" height="720" loading="lazy" decoding="async" alt="Black 37 Wh battery module"></div>
             <h3>Battery module</h3>
             <p>37 Wh, under the 100 Wh airline limit. Slides out in one click before you check the bag in.</p>
             <p class="part-meta">Spare part · €59</p>
           </article>
           <article class="part reveal" style="--d:.16s">
-            <div class="part-media">
-              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
-                <rect x="56" y="22" width="88" height="22" rx="11" fill="#1A1B1E"/>
-                <circle cx="100" cy="33" r="3" fill="#E8A2AA"/>
-                <rect x="68" y="44" width="7" height="90" fill="#9A9DA4"/><rect x="125" y="44" width="7" height="90" fill="#9A9DA4"/>
-                <rect x="66" y="90" width="11" height="4" fill="#5A5C61"/><rect x="123" y="90" width="11" height="4" fill="#5A5C61"/>
-              </svg>
-            </div>
+            <div class="part-media"><img src="assets/parts/part-handle.webp" width="720" height="720" loading="lazy" decoding="async" alt="Aluminium telescopic handle"></div>
             <h3>Telescopic handle</h3>
             <p>Aluminium, four heights, with the built-in scale sensor in the grip.</p>
             <p class="part-meta">Spare part · €29</p>
           </article>
           <article class="part reveal" style="--d:.24s">
-            <div class="part-media">
-              <svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">
-                <rect x="40" y="26" width="120" height="100" rx="14" fill="none" stroke="#1A1B1E" stroke-width="3"/>
-                <rect x="48" y="34" width="104" height="84" rx="8" fill="#E6E4DF"/>
-                <rect x="98" y="34" width="4" height="84" fill="#1A1B1E"/>
-                <rect x="48" y="74" width="50" height="4" fill="#1A1B1E"/>
-                <rect x="58" y="44" width="30" height="22" rx="4" fill="#fff"/><rect x="110" y="44" width="34" height="64" rx="4" fill="#fff"/>
-                <rect x="58" y="86" width="30" height="24" rx="4" fill="#fff"/>
-              </svg>
-            </div>
+            <div class="part-media"><img src="assets/parts/part-dividers.webp" width="720" height="720" loading="lazy" decoding="async" alt="Grey padded divider panels with pink trim"></div>
             <h3>Flex dividers</h3>
             <p>Adjustable panels that keep all 95 litres in place, however the bag is handled.</p>
             <p class="part-meta">Included · spare set €25</p>
           </article>
         </div>
+        <p class="parts-more reveal"><button class="link-arrow" type="button" data-open-menu="parts">Shop all 14 spare parts<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></p>
 
         <dl class="stats">
           <div class="reveal"><dt>2 min</dt><dd>To swap a wheel at home, with one screw</dd></div>
@@ -795,7 +765,7 @@
                   <span class="choice-price">+€39</span>
                 </label>
                 <label class="choice">
-                  <input type="checkbox" name="addon" value="battery" data-name="Spare battery 37 Wh" data-meta="Swap it in seconds on long trips" data-icon="i-bolt" data-price="59">
+                  <input type="checkbox" name="addon" value="battery" data-name="Spare battery 37 Wh" data-meta="Swap it in seconds on long trips" data-icon="i-bolt" data-img="assets/parts/part-battery.webp" data-price="59">
                   <span class="choice-mark" aria-hidden="true"></span>
                   <span class="choice-body"><span class="choice-title">Spare battery 37 Wh</span><span class="choice-meta">Swap it in seconds on long trips</span></span>
                   <span class="choice-price">+€59</span>
@@ -997,6 +967,7 @@
             <li><a href="#faq">Shipping and delivery</a></li>
             <li><a href="#faq">Returns</a></li>
             <li><a href="#faq">Repairs and warranty</a></li>
+            <li><a href="#design" data-open-menu="parts">Spare parts</a></li>
             <li><a href="mailto:hello@orbit.example">Contact</a></li>
           </ul>
         </nav>
@@ -1028,6 +999,169 @@
     <div class="buybar-info"><strong>ORBIT</strong><span>€599 · Free EU shipping</span></div>
     <a class="btn btn-primary btn-sm" href="#shop">Shop</a>
   </div>
+
+  <!-- =====================================================
+       13a. MENÚ (tres rayas, a la izquierda): secciones y tienda de recambios
+       ===================================================== -->
+  <dialog class="drawer drawer--left drawer--menu t-white" id="menu" aria-labelledby="menu-title">
+    <div class="drawer-inner">
+      <header class="drawer-head">
+        <h2 class="drawer-title" id="menu-title">Menu</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+
+      <div class="drawer-body" data-menu-body>
+        <!-- Secciones (en escritorio ya están en el header) -->
+        <nav class="menu-nav" aria-label="Sections">
+          <ul role="list">
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#follow">Follow-me</a></li>
+            <li><a href="#app">The app</a></li>
+            <li><a href="#checkin">Check-in</a></li>
+            <li><a href="#design">Built to last</a></li>
+            <li><a href="#shop">Shop</a></li>
+          </ul>
+        </nav>
+
+        <!-- PERSONALIZA: recambios, referencias, precios y fotos (assets/parts) -->
+        <section class="pcat" id="parts" aria-labelledby="parts-title">
+          <p class="eyebrow">Buy spare parts · 14</p>
+          <h3 class="pcat-title" id="parts-title">Something broke? Replace just that part.</h3>
+          <p class="pcat-lead">Every module screws or clicks back in at home. Not sure which one failed? Self-diagnosis in the ORBIT app tells you.</p>
+          <div class="pcat-group">
+            <h4 class="pcat-group-title"><span>Wheels and handle</span><span>4</span></h4>
+            <ul class="pcat-list" role="list">
+              <li class="pc" data-pc="p:wheel" data-part="wheel" data-name="Front spinner wheel" data-no="OR-W01" data-img="assets/parts/part-wheel.webp" data-price="19">
+                <div class="pc-media"><img src="assets/parts/part-wheel.webp" width="720" height="720" loading="lazy" decoding="async" alt="Black double spinner wheel with its mounting plate"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-W01 · 2 min · 1 screw</p>
+                <p class="pc-name">Front spinner wheel</p>
+                <p class="pc-desc">Double spinner on sealed bearings, made for baggage handling.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€19</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="wheel" data-add-name="Front spinner wheel"><span data-add-label>Add</span><span class="sr-only"> Front spinner wheel, €19</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:drive" data-part="drive" data-name="Rear drive wheel" data-no="OR-W02" data-img="assets/parts/part-drive.webp" data-price="69">
+                <div class="pc-media"><img src="assets/parts/part-drive.webp" width="720" height="720" loading="lazy" decoding="async" alt="Double wheel with an aluminium hub motor and its connector cable"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-W02 · 5 min · 2 screws</p>
+                <p class="pc-name">Rear drive wheel</p>
+                <p class="pc-desc">Wheel and hub motor in one sealed unit. It powers follow-me mode.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€69</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="drive" data-add-name="Rear drive wheel"><span data-add-label>Add</span><span class="sr-only"> Rear drive wheel, €69</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:handle" data-part="handle" data-name="Telescopic handle" data-no="OR-H01" data-img="assets/parts/part-handle.webp" data-price="29">
+                <div class="pc-media"><img src="assets/parts/part-handle.webp" width="720" height="720" loading="lazy" decoding="async" alt="Aluminium telescopic handle with its two tubes, lying flat"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-H01 · 10 min · 4 screws</p>
+                <p class="pc-name">Telescopic handle</p>
+                <p class="pc-desc">Brushed aluminium, four heights, with the scale sensor in the grip.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€29</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="handle" data-add-name="Telescopic handle"><span data-add-label>Add</span><span class="sr-only"> Telescopic handle, €29</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:grip" data-part="grip" data-name="Side carry handle" data-no="OR-H02" data-img="assets/parts/part-grip.webp" data-price="12">
+                <div class="pc-media"><img src="assets/parts/part-grip.webp" width="720" height="720" loading="lazy" decoding="async" alt="Brushed aluminium side handle"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-H02 · 2 min · 2 screws</p>
+                <p class="pc-name">Side carry handle</p>
+                <p class="pc-desc">Brushed aluminium handle for lifting it onto the belt.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€12</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="grip" data-add-name="Side carry handle"><span data-add-label>Add</span><span class="sr-only"> Side carry handle, €12</span></button></div>
+              </li>
+            </ul>
+          </div>
+          <div class="pcat-group">
+            <h4 class="pcat-group-title"><span>Power</span><span>3</span></h4>
+            <ul class="pcat-list" role="list">
+              <li class="pc" data-pc="a:battery">
+                <div class="pc-media"><img src="assets/parts/part-battery.webp" width="720" height="720" loading="lazy" decoding="async" alt="Black 37 Wh battery module with its aluminium face plate"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-B01 · 1 click</p>
+                <p class="pc-name">Battery module 37 Wh</p>
+                <p class="pc-desc">Slides out in one click. Under the 100 Wh airline limit.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€59</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="addon" data-add-key="battery" data-add-name="Battery module 37 Wh"><span data-add-label>Add</span><span class="sr-only"> Battery module 37 Wh, €59</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:cable" data-part="cable" data-name="USB-C cable" data-no="OR-B02" data-img="assets/parts/part-cable.webp" data-price="15">
+                <div class="pc-media"><img src="assets/parts/part-cable.webp" width="720" height="720" loading="lazy" decoding="async" alt="Coiled black braided cable with two aluminium USB-C plugs"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-B02 · Plug in</p>
+                <p class="pc-name">USB-C cable</p>
+                <p class="pc-desc">1.5 m, braided. Charges the battery in the case or on its own.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€15</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="cable" data-add-name="USB-C cable"><span data-add-label>Add</span><span class="sr-only"> USB-C cable, €15</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:seal" data-part="seal" data-name="USB-C port seal" data-no="OR-B03" data-img="assets/parts/part-seal.webp" data-price="6">
+                <div class="pc-media"><img src="assets/parts/part-seal.webp" width="720" height="720" loading="lazy" decoding="async" alt="Black silicone port cap on a short tether"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-B03 · Press fit</p>
+                <p class="pc-name">USB-C port seal</p>
+                <p class="pc-desc">Silicone cap that keeps the charging port splash-proof (IPX4).<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€6</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="seal" data-add-name="USB-C port seal"><span data-add-label>Add</span><span class="sr-only"> USB-C port seal, €6</span></button></div>
+              </li>
+            </ul>
+          </div>
+          <div class="pcat-group">
+            <h4 class="pcat-group-title"><span>Shell and lock</span><span>3</span></h4>
+            <ul class="pcat-list" role="list">
+              <li class="pc" data-pc="p:corners" data-part="corners" data-name="Corner guards ×4" data-no="OR-S01" data-img="assets/parts/part-corners.webp" data-price="24">
+                <div class="pc-media"><img src="assets/parts/part-corners.webp" width="720" height="720" loading="lazy" decoding="async" alt="Two polished aluminium corner caps with their screws"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-S01 · 5 min · 8 screws</p>
+                <p class="pc-name">Corner guards ×4</p>
+                <p class="pc-desc">Aluminium caps for the top corners. They take the knocks on the belt.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€24</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="corners" data-add-name="Corner guards ×4"><span data-add-label>Add</span><span class="sr-only"> Corner guards ×4, €24</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:lock" data-part="lock" data-name="Fingerprint lock" data-no="OR-S02" data-img="assets/parts/part-lock.webp" data-price="49">
+                <div class="pc-media"><img src="assets/parts/part-lock.webp" width="720" height="720" loading="lazy" decoding="async" alt="Aluminium latch plate with a round fingerprint reader"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-S02 · 10 min · 4 screws</p>
+                <p class="pc-name">Fingerprint lock</p>
+                <p class="pc-desc">TSA-approved, stores up to ten fingerprints. Backup key included.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€49</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="lock" data-add-name="Fingerprint lock"><span data-add-label>Add</span><span class="sr-only"> Fingerprint lock, €49</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:feet" data-part="feet" data-name="Base bumpers ×4" data-no="OR-S03" data-img="assets/parts/part-feet.webp" data-price="8">
+                <div class="pc-media"><img src="assets/parts/part-feet.webp" width="720" height="720" loading="lazy" decoding="async" alt="Two black rubber corner bumpers"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-S03 · Press fit</p>
+                <p class="pc-name">Base bumpers ×4</p>
+                <p class="pc-desc">Rubber bumpers that protect the bottom corners.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€8</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="feet" data-add-name="Base bumpers ×4"><span data-add-label>Add</span><span class="sr-only"> Base bumpers ×4, €8</span></button></div>
+              </li>
+            </ul>
+          </div>
+          <div class="pcat-group">
+            <h4 class="pcat-group-title"><span>Smart parts</span><span>3</span></h4>
+            <ul class="pcat-list" role="list">
+              <li class="pc" data-pc="p:eink" data-part="eink" data-name="E-ink tag" data-no="OR-E01" data-img="assets/parts/part-eink.webp" data-price="35">
+                <div class="pc-media"><img src="assets/parts/part-eink.webp" width="720" height="720" loading="lazy" decoding="async" alt="E-ink luggage tag showing a name, a flight and a QR code"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-E01 · 1 min · clip</p>
+                <p class="pc-name">E-ink tag</p>
+                <p class="pc-desc">Shows your name, flight and QR code on the front.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€35</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="eink" data-add-name="E-ink tag"><span data-add-label>Add</span><span class="sr-only"> E-ink tag, €35</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:sensor" data-part="sensor" data-name="Obstacle sensor" data-no="OR-E02" data-img="assets/parts/part-sensor.webp" data-price="22">
+                <div class="pc-media"><img src="assets/parts/part-sensor.webp" width="720" height="720" loading="lazy" decoding="async" alt="Black obstacle sensor with a glass lens and a short lead"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-E02 · 5 min · 2 screws</p>
+                <p class="pc-name">Obstacle sensor</p>
+                <p class="pc-desc">One of the six around the shell. The app tells you which one.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€22</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="sensor" data-add-name="Obstacle sensor"><span data-add-label>Add</span><span class="sr-only"> Obstacle sensor, €22</span></button></div>
+              </li>
+              <li class="pc" data-pc="p:light" data-part="light" data-name="Light bar" data-no="OR-E03" data-img="assets/parts/part-light.webp" data-price="18">
+                <div class="pc-media"><img src="assets/parts/part-light.webp" width="720" height="720" loading="lazy" decoding="async" alt="White LED light bar in an aluminium profile"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-E03 · 5 min · 2 screws</p>
+                <p class="pc-name">Light bar</p>
+                <p class="pc-desc">Glows while ORBIT follows you, so people around know it is moving.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€18</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="light" data-add-name="Light bar"><span data-add-label>Add</span><span class="sr-only"> Light bar, €18</span></button></div>
+              </li>
+            </ul>
+          </div>
+          <div class="pcat-group">
+            <h4 class="pcat-group-title"><span>Inside</span><span>1</span></h4>
+            <ul class="pcat-list" role="list">
+              <li class="pc" data-pc="p:dividers" data-part="dividers" data-name="Flex dividers" data-no="OR-I01" data-img="assets/parts/part-dividers.webp" data-price="25">
+                <div class="pc-media"><img src="assets/parts/part-dividers.webp" width="720" height="720" loading="lazy" decoding="async" alt="Two grey padded divider panels with pink trim"><span class="pc-qty" data-inbag hidden></span></div>
+                <p class="pc-meta">OR-I01 · Clip in</p>
+                <p class="pc-name">Flex dividers</p>
+                <p class="pc-desc">A spare pair of padded panels with the rose trim, for all 95 litres.<span class="sr-only" data-inbag-sr></span></p>
+                <div class="pc-buy"><p class="pc-price">€25</p><button class="btn btn-ghost btn-xs pc-add" type="button" data-add-kind="part" data-add-key="dividers" data-add-name="Flex dividers"><span data-add-label>Add</span><span class="sr-only"> Flex dividers, €25</span></button></div>
+              </li>
+            </ul>
+          </div>
+          <p class="pcat-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>One screwdriver for everything.</strong> Every screw on ORBIT is Torx T10, and each part ships with the bit. If a part fails on its own in the first two years, it's free under warranty.</span></p>
+        </section>
+      </div>
+
+      <footer class="drawer-foot menu-foot" data-menu-foot hidden>
+        <p class="menu-foot-info"><span>Your bag · <span data-menu-count>0 items</span></span><strong data-menu-total>€0</strong></p>
+        <button class="btn btn-primary btn-sm" type="button" data-menu-bag>View bag</button>
+      </footer>
+      <p class="sr-only" aria-live="polite" data-parts-live></p>
+    </div>
+  </dialog>
 
   <!-- =====================================================
        13. BOLSA DE LA COMPRA (panel lateral)

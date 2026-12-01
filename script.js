@@ -6,7 +6,7 @@
    este archivo solo añade interacción y animación.
 
     1. Utilidades               9. Catálogo (lee precios del HTML)
-    2. Header y menú móvil     10. Bolsa (estado + localStorage)
+    2. Header y menú           10. Bolsa (estado + localStorage)
     3. Enlace activo           11. Diálogos
     4. Revelado al scroll      12. Panel de la bolsa
     5. Modelos 3D y hero       13. Configurador del producto
@@ -65,32 +65,6 @@
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
     update();
-  }
-
-  function initNav() {
-    var toggle = $('.nav-toggle');
-    var nav = $('#site-nav');
-    var header = $('.site-header');
-    if (!toggle || !nav) return;
-    var desktop = window.matchMedia('(min-width: 1024px)');
-    var main = $('main');
-    var footer = $('.site-footer');
-
-    function setOpen(open) {
-      // El panel empieza justo debajo del header, esté donde esté
-      if (open && header) root.style.setProperty('--nav-top', Math.max(0, header.getBoundingClientRect().bottom) + 'px');
-      root.classList.toggle('nav-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      if (main) main.inert = open;
-      if (footer) footer.inert = open;
-    }
-    toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
-    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && root.classList.contains('nav-open')) { setOpen(false); toggle.focus(); }
-    });
-    onMQChange(desktop, function (e) { if (e.matches) setOpen(false); });
   }
 
   /* ---------- 3. ENLACE ACTIVO EN LA NAVEGACIÓN ---------- */
@@ -589,7 +563,7 @@
   }
 
   /* ---------- 9. CATÁLOGO: se lee de los data-* del HTML ---------- */
-  var CAT = { sizes: {}, colors: {}, addons: {} };
+  var CAT = { sizes: {}, colors: {}, addons: {}, parts: {} };
   function readCatalog() {
     $$('[data-product-form] input[name="size"]').forEach(function (i) {
       CAT.sizes[i.value] = { label: i.getAttribute('data-label'), dims: i.getAttribute('data-dims'), model: i.getAttribute('data-model'), price: parseFloat(i.getAttribute('data-price')) || 0 };
@@ -601,12 +575,21 @@
     $$('[data-product-form] input[name="addon"]').forEach(function (i) {
       CAT.addons[i.value] = {
         name: i.getAttribute('data-name'), meta: i.getAttribute('data-meta'),
-        icon: i.getAttribute('data-icon') || 'i-plus', price: parseFloat(i.getAttribute('data-price')) || 0
+        icon: i.getAttribute('data-icon') || 'i-plus', img: i.getAttribute('data-img'), price: parseFloat(i.getAttribute('data-price')) || 0
+      };
+    });
+    // Recambios del catálogo del menú
+    $$('[data-part]').forEach(function (el) {
+      CAT.parts[el.getAttribute('data-part')] = {
+        name: el.getAttribute('data-name'), no: el.getAttribute('data-no'),
+        img: el.getAttribute('data-img'), price: parseFloat(el.getAttribute('data-price')) || 0
       };
     });
   }
   function thumbHTML(item) {
     if (item.kind === 'suitcase') return '<span class="thumb thumb--case" style="--c:' + esc(item.swatch) + '" aria-hidden="true"></span>';
+    // Recambios: la foto de la pieza
+    if (item.img) return '<span class="thumb thumb--img" aria-hidden="true"><img src="' + esc(item.img) + '" alt="" loading="lazy" decoding="async"></span>';
     return '<span class="thumb" aria-hidden="true"><svg class="icon"><use href="#' + esc(item.icon) + '"/></svg></span>';
   }
 
@@ -615,11 +598,12 @@
     var KEY = 'orbit-cart-v2';
     var lines = [];
     var subs = [];
-    function idOf(l) { return l.kind === 'suitcase' ? 's:' + l.size + ':' + l.color : 'a:' + l.key; }
+    function idOf(l) { return l.kind === 'suitcase' ? 's:' + l.size + ':' + l.color : (l.kind === 'part' ? 'p:' : 'a:') + l.key; }
     function valid(l) {
       if (!l || typeof l.qty !== 'number' || l.qty < 1) return false;
       if (l.kind === 'suitcase') return !!(CAT.sizes[l.size] && CAT.colors[l.color]);
       if (l.kind === 'addon') return !!CAT.addons[l.key];
+      if (l.kind === 'part') return !!CAT.parts[l.key];
       return false;
     }
     function find(id) {
@@ -659,8 +643,12 @@
             var size = CAT.sizes[l.size], color = CAT.colors[l.color];
             return { id: idOf(l), kind: 'suitcase', name: 'ORBIT ' + size.label, meta: color.label + ' · ' + size.dims, swatch: color.swatch, qty: l.qty, total: size.price * l.qty };
           }
+          if (l.kind === 'part') {
+            var p = CAT.parts[l.key];
+            return { id: idOf(l), kind: 'part', key: l.key, name: p.name, meta: 'Spare part · ' + p.no, img: p.img, qty: l.qty, total: p.price * l.qty };
+          }
           var a = CAT.addons[l.key];
-          return { id: idOf(l), kind: 'addon', key: l.key, name: a.name, meta: a.meta, icon: a.icon, qty: l.qty, total: a.price * l.qty };
+          return { id: idOf(l), kind: 'addon', key: l.key, name: a.name, meta: a.meta, icon: a.icon, img: a.img, qty: l.qty, total: a.price * l.qty };
         });
       },
       subtotal: function () { return this.items().reduce(function (s, i) { return s + i.total; }, 0); }
@@ -737,7 +725,7 @@
       upsell.hidden = items.length === 0 || missing.length === 0;
       upsellList.innerHTML = missing.map(function (k) {
         var a = CAT.addons[k];
-        return '<li class="upsell-item">' + thumbHTML({ kind: 'addon', icon: a.icon }) +
+        return '<li class="upsell-item">' + thumbHTML({ kind: 'addon', icon: a.icon, img: a.img }) +
           '<span><strong>' + esc(a.name) + '</strong><span>' + money(a.price) + '</span></span>' +
           '<button type="button" class="btn btn-ghost btn-xs" data-upsell="' + esc(k) + '">Add<span class="sr-only"> ' + esc(a.name) + '</span></button></li>';
       }).join('');
@@ -780,6 +768,74 @@
 
     Cart.subscribe(render);
     render();
+  }
+
+  /* ---------- 12b. MENÚ (tres rayas) Y CATÁLOGO DE RECAMBIOS ---------- */
+  function initMenu() {
+    var menu = $('#menu');
+    if (!menu) return;
+    wireDialog(menu);
+    var body = $('[data-menu-body]', menu);
+    var cat = $('#parts', menu);
+    var foot = $('[data-menu-foot]', menu);
+    var footCount = $('[data-menu-count]', menu);
+    var footTotal = $('[data-menu-total]', menu);
+    var live = $('[data-parts-live]', menu);
+    var rows = $$('[data-pc]', menu);
+    var btn = $('.menu-btn');
+
+    function open(toParts) {
+      openDialog(menu);
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      if (!body) return;
+      body.scrollTop = 0;
+      // Desde "Spare parts" se abre ya en el catálogo
+      if (toParts && cat) body.scrollTop = cat.getBoundingClientRect().top - body.getBoundingClientRect().top - 8;
+    }
+    $$('[data-open-menu]').forEach(function (t) {
+      t.addEventListener('click', function (e) { e.preventDefault(); open(t.getAttribute('data-open-menu') === 'parts'); });
+    });
+    menu.addEventListener('close', function () {
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (location.hash === '#parts' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    });
+
+    menu.addEventListener('click', function (e) {
+      // Los enlaces a secciones cierran el panel
+      if (e.target.closest('a[href^="#"]')) { closeDialog(menu); return; }
+      var b = e.target.closest('[data-add-key]');
+      if (!b) return;
+      Cart.add({ kind: b.getAttribute('data-add-kind'), key: b.getAttribute('data-add-key'), qty: 1 });
+      var label = $('[data-add-label]', b);
+      b.classList.add('is-added');
+      label.innerHTML = 'Added <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>';
+      clearTimeout(b._orbitTimer);
+      b._orbitTimer = setTimeout(function () { b.classList.remove('is-added'); label.textContent = 'Add'; }, 1600);
+      if (live) live.textContent = b.getAttribute('data-add-name') + ' added to your bag.';
+    });
+    $('[data-menu-bag]', menu).addEventListener('click', function () { closeDialog(menu); openDialog($('#cart')); });
+
+    function render() {
+      var count = Cart.count(), qty = {};
+      Cart.items().forEach(function (it) { qty[it.id] = it.qty; });
+      foot.hidden = count === 0;
+      footCount.textContent = count + (count === 1 ? ' item' : ' items');
+      footTotal.textContent = money(Cart.subtotal());
+      rows.forEach(function (r) {
+        var n = qty[r.getAttribute('data-pc')] || 0;
+        var badge = $('[data-inbag]', r), sr = $('[data-inbag-sr]', r);
+        badge.hidden = !n;
+        badge.textContent = String(n);
+        sr.textContent = n ? ' · ' + n + ' in your bag' : '';
+      });
+    }
+    Cart.subscribe(render);
+    render();
+
+    // Enlace directo: …/#parts abre el catálogo
+    function fromHash() { if (location.hash === '#parts' && !menu.open) open(true); }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
 
   /* ---------- 13. CONFIGURADOR DEL PRODUCTO ---------- */
@@ -1005,7 +1061,6 @@
 
   /* ---------- 16. ARRANQUE ---------- */
   safe(initHeader, 'header');
-  safe(initNav, 'nav');
   safe(initActiveLink, 'active link');
   safe(initReveal, 'reveal');
   safe(initViewers, '3d viewers');
@@ -1018,6 +1073,7 @@
   safe(readCatalog, 'catalog');
   safe(function () { Cart.init(); }, 'cart');
   safe(initCartUI, 'cart ui');
+  safe(initMenu, 'menu');
   safe(initShop, 'shop');
   safe(initCheckout, 'checkout');
   safe(initBuybar, 'buybar');
